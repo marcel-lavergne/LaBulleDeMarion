@@ -1,10 +1,10 @@
 /* Tests de la limite d'essais admin.
-   Lancer avec : node --test netlify/functions/
+   Lancer avec : node --test tests/
    (node:test et node:assert, aucune dépendance ajoutée) */
 
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { verifierAdmin, DUREE_MS } from "./_admin.js";
+import { verifierAdmin, DUREE_MS } from "../netlify/functions/_admin.js";
 
 /* Faux stockage Blobs, en mémoire */
 function fauxStore() {
