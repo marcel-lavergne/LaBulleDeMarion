@@ -1,10 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════
    Cartes cadeaux — outils partagés par les fonctions serveur
-   (stockage, numéros, dates, mots de passe, envoi des mails)
+   (stockage, numéros, dates, envoi des mails)
 ═══════════════════════════════════════════════════════════════ */
 
 import { getStore } from "@netlify/blobs";
-import { randomBytes, timingSafeEqual } from "node:crypto";
+import { randomBytes } from "node:crypto";
 
 import { SITE_URL } from "../../src/config/routes.js";
 import { VALIDITE_MOIS } from "../../src/config/cartesCadeaux.js";
@@ -62,16 +62,9 @@ export function genererJeton() {
   return randomBytes(16).toString("hex");
 }
 
-/* Compare deux textes sans fuite de temps (mots de passe, jetons) */
-export function egalSecurise(a, b) {
-  const x = Buffer.from(String(a ?? ""));
-  const y = Buffer.from(String(b ?? ""));
-  return x.length === y.length && x.length > 0 && timingSafeEqual(x, y);
-}
-
-export function motDePasseAdminOk(req) {
-  return egalSecurise(req.headers.get("x-admin-password"), process.env.ADMIN_PASSWORD);
-}
+/* Comparaison à temps constant : définie dans _admin.js,
+   ré-exportée ici pour carte-cadeau-pdf. */
+export { egalSecurise } from "./_admin.js";
 
 /* ── Dates ─────────────────────────────────────────────────────── */
 export function dateFinValidite(depuis = new Date()) {

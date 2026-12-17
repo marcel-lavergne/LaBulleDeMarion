@@ -10,19 +10,11 @@
 ═══════════════════════════════════════════════════════════════ */
 
 import { readAll, writeAll, json } from "./_data.js";
+import { verifierAdmin } from "./_admin.js";
 
-/* Comparaison à temps constant (évite les attaques par mesure de durée) */
-function passwordOk(req) {
-  const given = req.headers.get("x-admin-password") || "";
-  const real  = process.env.ADMIN_PASSWORD || "";
-  if (!real || given.length !== real.length) return false;
-  let diff = 0;
-  for (let i = 0; i < real.length; i++) diff |= given.charCodeAt(i) ^ real.charCodeAt(i);
-  return diff === 0;
-}
-
-export default async (req) => {
-  if (!passwordOk(req)) return json({ error: "Non autorisé." }, 401);
+export default async (req, context) => {
+  const refus = await verifierAdmin(req, context);
+  if (refus) return refus;
 
   if (req.method === "GET") {
     const all = await readAll();
