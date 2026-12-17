@@ -36,6 +36,12 @@ export default function Admin() {
         sessionStorage.removeItem("admin_pw");
         return;
       }
+      // Trop de mauvais mots de passe : le serveur bloque 15 minutes
+      if (res.status === 429) {
+        setAuthed(false);
+        setError("Trop d'essais. Réessayez dans 15 minutes.");
+        return;
+      }
       if (!res.ok) throw new Error();
       const data = await res.json();
       setList(data);
