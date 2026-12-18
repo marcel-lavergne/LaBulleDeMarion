@@ -25,7 +25,8 @@ function initialeDe(auteur) {
   return (mots[0] || auteur || "?").charAt(0).toUpperCase();
 }
 
-const INITIAL_FORM = { author: "", detail: "", text: "" };
+/* site_web : champ piège, invisible pour les visiteurs, que seuls les robots remplissent */
+const INITIAL_FORM = { author: "", detail: "", text: "", site_web: "" };
 const STATUS = { IDLE: "idle", SENDING: "sending", SENT: "sent", ERROR: "error" };
 
 export default function Temoignages({ navigate }) {
@@ -142,6 +143,21 @@ export default function Temoignages({ navigate }) {
                 onChange={set("text")}
                 disabled={sending}
                 style={{ minHeight: "130px" }}
+              />
+            </div>
+
+            {/* Champ piège anti-robots : hors de l'écran (pas display:none, que
+                certains robots repèrent), ignoré au clavier et par les lecteurs d'écran. */}
+            <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", top: "auto", width: 1, height: 1, overflow: "hidden" }}>
+              <label htmlFor="temoignage-site-web">Site web (laisser vide)</label>
+              <input
+                id="temoignage-site-web"
+                name="site_web"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={form.site_web}
+                onChange={set("site_web")}
               />
             </div>
 
