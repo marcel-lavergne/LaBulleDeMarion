@@ -16,8 +16,8 @@
 }
 
 /* Sizes */
-.btn--md { padding: 0.75rem 2rem;   font-size: 0.73rem; }
-.btn--sm { padding: 0.52rem 1.3rem; font-size: 0.70rem; }
+.btn--md { padding: 0.75rem 2rem;   font-size: 0.9375rem; min-height: 44px; } /* 15 px, cible tactile 44 px */
+.btn--sm { padding: 0.52rem 1.3rem; font-size: 0.875rem; }  /* 14 px */
 
 /* Full width */
 .btn--full { width: 100%; }
@@ -55,4 +55,10 @@
 
 .btn--ghost:hover {
   background-color: rgba(250, 243, 233, 0.12);
+}
+
+/* Petits écrans : avec le texte à 15 px, on réduit les marges sur les
+   côtés pour que « prendre rendez-vous » tienne sur une ligne en 360 px. */
+@media (max-width: 480px) {
+  .btn--md { padding-left: 1.25rem; padding-right: 1.25rem; }
 }

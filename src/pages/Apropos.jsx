@@ -52,7 +52,7 @@ export default function Apropos({ navigate }) {
         </div>
       </section>
 
-      <div style={{ textAlign: "center", padding: "3.5rem", background: "var(--color-lin)", display: "flex", gap: "1rem", justifyContent: "center" }}>
+      <div style={{ textAlign: "center", padding: "3.5rem", background: "var(--color-lin)", display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: "center" }}>
         <Button variant="fill"    onClick={() => navigate("soins")}>Découvrir mes soins</Button>
         <Button variant="outline" onClick={() => navigate("contact")}>Me contacter</Button>
       </div>

@@ -7,7 +7,7 @@
    polices en texte (base64) dans un module JavaScript importable.
 
    👉 Pour changer le design de la carte : remplace
-      netlify/functions/_ressources/carte-cadeau.pdf (export PDF Canva,
+      netlify/lib/ressources/carte-cadeau.pdf (export PDF Canva,
       même format) puis relance « npm run build ».
 ───────────────────────────────────────────── */
 
@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve, dirname } from "node:path";
 
-const dossier = resolve(dirname(fileURLToPath(import.meta.url)), "../netlify/functions/_ressources");
+const dossier = resolve(dirname(fileURLToPath(import.meta.url)), "../netlify/lib/ressources");
 const b64 = (nom) => readFileSync(resolve(dossier, nom)).toString("base64");
 
 const contenu = `/* FICHIER GÉNÉRÉ par scripts/encoder-carte.mjs — ne pas modifier à la main */
@@ -25,4 +25,4 @@ export const POPPINS_MEDIUM = "${b64("Poppins-Medium.ttf")}";
 `;
 
 writeFileSync(resolve(dossier, "fichiers.js"), contenu);
-console.log("  carte cadeau  netlify/functions/_ressources/fichiers.js");
+console.log("  carte cadeau  netlify/lib/ressources/fichiers.js");

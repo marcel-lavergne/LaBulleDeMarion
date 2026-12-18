@@ -5,6 +5,12 @@
   padding: 5rem 8vw 4rem;
 }
 
+/* Intro « Offrez une parenthèse… » : 16 px sur mobile, 17 px sur grand écran */
+.header :global(.body-light) {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
 .layout {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -39,7 +45,7 @@
   padding: 0.8rem 1rem;
   background: var(--color-lin);
   border: 1px solid color-mix(in srgb, var(--color-terra) 20%, transparent);
-  font-size: var(--text-sm);
+  font-size: 0.9375rem; /* 15 px */
   color: var(--color-muted);
   cursor: pointer;
   transition: border-color var(--transition-fast), color var(--transition-fast);
@@ -55,7 +61,7 @@
 
 
 .aide {
-  font-size: var(--text-xs);
+  font-size: 0.8125rem; /* 13 px */
   color: var(--color-muted);
   font-weight: 300;
   margin-top: 0.3rem;
@@ -63,17 +69,43 @@
 
 .cgv {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.6rem;
-  margin: 1.5rem 0 1.2rem;
-  font-size: var(--text-sm);
+  min-height: 44px; /* toute la ligne est cliquable au doigt */
+  margin: 1.5rem 0 0;
+  font-size: 0.9375rem; /* 15 px */
   color: var(--color-muted);
   font-weight: 300;
   line-height: 1.6;
   cursor: pointer;
 }
 
-.cgv input { margin-top: 0.3rem; accent-color: var(--color-terra); }
+.cgv input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-terra); /* #A2381C */
+}
+
+/* Liens dans le texte (conditions, téléphone) : soulignés, couleur du texte */
+.lien {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* « Lire les conditions d'utilisation » : sous la case, hors du label
+   (le toucher ne coche jamais la case), zone de toucher de 44 px */
+.lienConditions {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 0 1.2rem calc(20px + 0.6rem); /* aligné sur le texte de la case */
+  font-size: 0.9375rem; /* 15 px */
+  color: var(--color-muted);
+  font-weight: 300;
+}
 
 .total {
   display: flex;
@@ -82,13 +114,13 @@
   padding: 1rem 0;
   margin-bottom: 1rem;
   border-top: 1px solid color-mix(in srgb, var(--color-terra) 20%, transparent);
-  font-size: var(--text-sm);
+  font-size: 0.9375rem; /* 15 px */
   color: var(--color-muted);
 }
 
 .total strong {
   font-family: var(--font-display);
-  font-size: 1.8rem;
+  font-size: 1.125rem; /* 18 px */
   font-weight: 400;
   color: var(--color-terra);
 }
@@ -106,9 +138,22 @@
 
 /* ── Colonne conditions ── */
 .infoCol {
+  scroll-margin-top: 84px; /* l'ancre #conditions ne passe pas sous l'en-tête */
   padding: 4rem 8vw 4rem 3rem;
   background: var(--color-lin);
   border-left: 1px solid color-mix(in srgb, var(--color-terra) 10%, transparent);
+}
+
+/* « Une question avant d'offrir ? » : 14 px */
+.infoCol .aide { font-size: 0.875rem; }
+
+/* Lien tel: : zone de toucher de 44 px. Le padding vertical agrandit la zone,
+   la marge négative égale le retire du calcul de la ligne : le texte et
+   l'interligne du paragraphe ne bougent pas. */
+.lienTel {
+  display: inline-block;
+  padding: 12px 0;
+  margin: -12px 0;
 }
 
 .conditions {
@@ -120,10 +165,10 @@
 }
 
 .conditions li {
-  font-size: var(--text-sm);
+  font-size: 0.875rem; /* 14 px sur mobile, 15 px sur grand écran */
   color: var(--color-muted);
   font-weight: 300;
-  line-height: 1.7;
+  line-height: 1.6;
   padding-left: 1rem;
   border-left: 2px solid color-mix(in srgb, var(--color-rose) 40%, transparent);
 }
@@ -154,6 +199,11 @@
 }
 
 /* ── Responsive ── */
+@media (min-width: 769px) {
+  .header :global(.body-light) { font-size: 1.0625rem; } /* 17 px */
+  .conditions li { font-size: 0.9375rem; }               /* 15 px */
+}
+
 @media (max-width: 768px) {
   .layout  { grid-template-columns: 1fr; }
   .formCol { padding: 3rem 5vw; }

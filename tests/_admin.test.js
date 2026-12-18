@@ -4,7 +4,7 @@
 
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { verifierAdmin, DUREE_MS } from "../netlify/functions/_admin.js";
+import { verifierAdmin, DUREE_MS } from "../netlify/lib/admin.js";
 
 /* Faux stockage Blobs, en mémoire */
 function fauxStore() {

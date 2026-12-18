@@ -94,7 +94,7 @@
    MENU MOBILE (burger + tiroir déroulant)
 ───────────────────────────────────────────── */
 
-/* Conteneur du bouton contact (desktop) */
+/* Conteneur du bouton contact (desktop ; sur mobile, à gauche du burger) */
 .contactDesktop {
   display: flex;
   align-items: center;
@@ -106,8 +106,8 @@
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 42px;
-  height: 42px;
+  width: 44px;  /* cible tactile de 44 × 44 px */
+  height: 44px;
   padding: 0;
   flex-shrink: 0;
 }
@@ -134,9 +134,20 @@
 
 /* ── Bascule mobile ── */
 @media (max-width: 768px) {
-  .links,
-  .contactDesktop {
+  .links {
     display: none;
+  }
+
+  /* Bouton contact visible en mobile : collé au burger (8 px d'écart),
+     44 px de haut */
+  .contactDesktop {
+    margin-left: auto;
+    margin-right: 8px;
+  }
+
+  .contactDesktop button {
+    min-height: 44px;
+    padding: 0 16px;
   }
 
   .burger {
@@ -159,7 +170,7 @@
   }
 
   .drawer--open {
-    max-height: 380px;
+    max-height: 480px; /* 7 liens à 16 px de base */
   }
 
   .drawerLink {

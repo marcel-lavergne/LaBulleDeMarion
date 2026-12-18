@@ -12,9 +12,9 @@
    • POST → { numero, action: "renvoyer" } : renvoie la carte par mail
 ═══════════════════════════════════════════════════════════════ */
 
-import { toutesLesCartes, lireCarte, ecrireCarte, json } from "./_cartes.js";
-import { verifierAdmin } from "./_admin.js";
-import { renvoyerCarte } from "./_mails.js";
+import { toutesLesCartes, lireCarte, ecrireCarte, json } from "../lib/cartes.js";
+import { verifierAdmin } from "../lib/admin.js";
+import { renvoyerCarte } from "../lib/mails.js";
 
 export default async (req, context) => {
   const refus = await verifierAdmin(req, context);

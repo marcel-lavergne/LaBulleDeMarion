@@ -6,8 +6,8 @@
 
 import { PDFDocument, rgb } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
-import { CARTE_PDF, POPPINS_REGULAR, POPPINS_MEDIUM } from "./_ressources/fichiers.js";
-import { dateFr, libelleCarte } from "./_cartes.js";
+import { CARTE_PDF, POPPINS_REGULAR, POPPINS_MEDIUM } from "./ressources/fichiers.js";
+import { dateFr, libelleCarte } from "./cartes.js";
 
 const TEXTE = rgb(0.18, 0.12, 0.08);   // #2e1f14
 const TERRA = rgb(0.635, 0.22, 0.11);  // #a2381c

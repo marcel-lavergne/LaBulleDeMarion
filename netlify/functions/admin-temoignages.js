@@ -9,8 +9,8 @@
    • DELETE → supprimer un témoignage           (?id=...)
 ═══════════════════════════════════════════════════════════════ */
 
-import { readAll, writeAll, json } from "./_data.js";
-import { verifierAdmin } from "./_admin.js";
+import { readAll, writeAll, json } from "../lib/data.js";
+import { verifierAdmin } from "../lib/admin.js";
 
 export default async (req, context) => {
   const refus = await verifierAdmin(req, context);

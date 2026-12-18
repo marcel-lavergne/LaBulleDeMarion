@@ -21,7 +21,7 @@ dist-ssr
 *.sw?
 
 # Carte cadeau : fond + polices encodés, régénérés par « npm run build »
-netlify/functions/_ressources/fichiers.js
+netlify/lib/ressources/fichiers.js
 
 .env
 # Local Netlify folder
