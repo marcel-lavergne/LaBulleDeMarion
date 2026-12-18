@@ -167,8 +167,8 @@ export default function CarteCadeau() {
 
           {form.type === "soin" ? (
             <div className="field" style={{ marginBottom: "2rem" }}>
-              <label>Soin ou pack *</label>
-              <select value={form.offre} onChange={set("offre")} disabled={envoi}>
+              <label htmlFor="cc-soin">Soin ou pack *</label>
+              <select id="cc-soin" required value={form.offre} onChange={set("offre")} disabled={envoi}>
                 <option value="">— Choisir —</option>
                 <optgroup label="Soins">
                   {OFFRES_SOINS.map((s) => (
@@ -185,8 +185,9 @@ export default function CarteCadeau() {
             </div>
           ) : (
             <div className="field" style={{ marginBottom: "2rem" }}>
-              <label>Montant (de {MONTANT_MIN} € à {MONTANT_MAX} €) *</label>
+              <label htmlFor="cc-montant">Montant (de {MONTANT_MIN} € à {MONTANT_MAX} €) *</label>
               <input
+                id="cc-montant"
                 type="number"
                 min={MONTANT_MIN}
                 max={MONTANT_MAX}
@@ -204,33 +205,35 @@ export default function CarteCadeau() {
           <h2 className={styles.etape}>2. La carte</h2>
 
           <div className="field" style={{ marginBottom: "1rem" }}>
-            <label>Offert à (prénom et nom du bénéficiaire) *</label>
-            <input required maxLength={NOM_MAX} placeholder="Camille Martin" value={form.beneficiaireNom} onChange={set("beneficiaireNom")} disabled={envoi} />
+            <label htmlFor="cc-beneficiaire">Offert à (prénom et nom du bénéficiaire) *</label>
+            <input id="cc-beneficiaire" autoComplete="off" required maxLength={NOM_MAX} placeholder="ex. Camille Martin" value={form.beneficiaireNom} onChange={set("beneficiaireNom")} disabled={envoi} />
           </div>
 
           <div className="field" style={{ marginBottom: "1rem" }}>
-            <label>De la part de *</label>
-            <input required maxLength={NOM_MAX} placeholder="Marie" value={form.acheteurNom} onChange={set("acheteurNom")} disabled={envoi} />
+            <label htmlFor="cc-offrant">De la part de *</label>
+            <input id="cc-offrant" autoComplete="name" required maxLength={NOM_MAX} placeholder="ex. Marie" value={form.acheteurNom} onChange={set("acheteurNom")} disabled={envoi} />
           </div>
 
           <div className="field" style={{ marginBottom: "2rem" }}>
-            <label>Petit mot (facultatif)</label>
+            <label htmlFor="cc-mot">Petit mot (facultatif)</label>
             <textarea
+              id="cc-mot"
+              aria-describedby="cc-mot-compteur"
               maxLength={MESSAGE_MAX}
               placeholder="Pour prendre soin de toi…"
               value={form.message}
               onChange={set("message")}
               disabled={envoi}
             />
-            <p className={styles.aide}>{form.message.length} / {MESSAGE_MAX} caractères</p>
+            <p id="cc-mot-compteur" className={styles.aide}>{form.message.length} / {MESSAGE_MAX} caractères</p>
           </div>
 
           {/* 3. L'envoi */}
           <h2 className={styles.etape}>3. L'envoi</h2>
 
           <div className="field" style={{ marginBottom: "1rem" }}>
-            <label>Votre e-mail *</label>
-            <input type="email" required maxLength={EMAIL_MAX} placeholder="marie@exemple.fr" value={form.acheteurEmail} onChange={set("acheteurEmail")} disabled={envoi} />
+            <label htmlFor="cc-email">Votre e-mail *</label>
+            <input id="cc-email" type="email" autoComplete="email" required maxLength={EMAIL_MAX} placeholder="ex. marie@exemple.fr" value={form.acheteurEmail} onChange={set("acheteurEmail")} disabled={envoi} />
           </div>
 
           <div className={styles.choix}>
@@ -246,15 +249,19 @@ export default function CarteCadeau() {
 
           {form.destinataire === "beneficiaire" && (
             <div className="field" style={{ marginBottom: "1rem" }}>
-              <label>E-mail du bénéficiaire *</label>
-              <input type="email" maxLength={EMAIL_MAX} placeholder="camille@exemple.fr" value={form.beneficiaireEmail} onChange={set("beneficiaireEmail")} disabled={envoi} />
+              <label htmlFor="cc-email-beneficiaire">E-mail du bénéficiaire *</label>
+              <input id="cc-email-beneficiaire" type="email" autoComplete="off" maxLength={EMAIL_MAX} placeholder="camille@exemple.fr" value={form.beneficiaireEmail} onChange={set("beneficiaireEmail")} disabled={envoi} />
               <p className={styles.aide}>Vous recevrez aussi une copie de la carte.</p>
             </div>
           )}
 
           <label className={styles.cgv}>
             <input type="checkbox" checked={form.cgv} onChange={set("cgv")} disabled={envoi} />
-            <span>J'ai lu et j'accepte les conditions d'utilisation de la carte cadeau (ci-contre).</span>
+            <span>
+              J'ai lu et j'accepte les{" "}
+              <a href="#conditions" className={styles.lien}>conditions d'utilisation</a>
+              {" "}de la carte cadeau.
+            </span>
           </label>
 
           {erreur && <p className={styles.erreur}>{erreur}</p>}
@@ -273,7 +280,7 @@ export default function CarteCadeau() {
         </form>
 
         {/* ── Conditions ── */}
-        <aside className={styles.infoCol}>
+        <aside id="conditions" className={styles.infoCol}>
           <h2 className={styles.etape}>Conditions d'utilisation</h2>
           <ul className={styles.conditions}>
             <li>Valable <strong>{VALIDITE_MOIS} mois</strong> à compter de la date d'achat.</li>
@@ -286,7 +293,8 @@ export default function CarteCadeau() {
             <li>TVA non applicable, art. 293 B du CGI.</li>
           </ul>
           <p className={styles.aide} style={{ marginTop: "1.5rem" }}>
-            Une question avant d'offrir ? Appelez-moi au 07 43 71 41 53.
+            Une question avant d'offrir ? Appelez-moi au{" "}
+            <a href="tel:+33743714153" className={styles.lien}>07 43 71 41 53</a>.
           </p>
         </aside>
 

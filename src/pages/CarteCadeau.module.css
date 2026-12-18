@@ -69,8 +69,9 @@
 
 .cgv {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.6rem;
+  min-height: 44px; /* toute la ligne est cliquable au doigt */
   margin: 1.5rem 0 1.2rem;
   font-size: 0.9375rem; /* 15 px */
   color: var(--color-muted);
@@ -79,7 +80,20 @@
   cursor: pointer;
 }
 
-.cgv input { margin-top: 0.3rem; accent-color: var(--color-terra); }
+.cgv input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-terra); /* #A2381C */
+}
+
+/* Liens dans le texte (conditions, téléphone) : soulignés, couleur du texte */
+.lien {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 .total {
   display: flex;
@@ -112,6 +126,7 @@
 
 /* ── Colonne conditions ── */
 .infoCol {
+  scroll-margin-top: 84px; /* l'ancre #conditions ne passe pas sous l'en-tête */
   padding: 4rem 8vw 4rem 3rem;
   background: var(--color-lin);
   border-left: 1px solid color-mix(in srgb, var(--color-terra) 10%, transparent);
