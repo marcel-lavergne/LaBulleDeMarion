@@ -14,6 +14,11 @@ export const VALIDITE_MOIS = 6;
 /* Longueur maximale du petit mot écrit sur la carte */
 export const MESSAGE_MAX = 200;
 
+/* Longueur maximale des noms et des adresses e-mail
+   (le formulaire et le serveur utilisent les mêmes valeurs) */
+export const NOM_MAX = 80;
+export const EMAIL_MAX = 120;
+
 /* "220€" → 220  (les prix du site sont stockés en texte) */
 export function prixEnNombre(prix) {
   return parseInt(String(prix).replace(/[^\d]/g, ""), 10);

@@ -7,7 +7,7 @@
 ═══════════════════════════════════════════════════════════════ */
 
 import Stripe from "stripe";
-import { MONTANT_MIN, MONTANT_MAX, MESSAGE_MAX } from "../../src/config/cartesCadeaux.js";
+import { MONTANT_MIN, MONTANT_MAX, MESSAGE_MAX, NOM_MAX, EMAIL_MAX } from "../../src/config/cartesCadeaux.js";
 import { trouverTarif, json } from "../lib/cartes.js";
 
 const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -38,11 +38,11 @@ export default async (req) => {
   }
 
   /* ── 2. Les informations de la carte ── */
-  const acheteurNom       = texte(f.acheteurNom, 80);
-  const acheteurEmail     = texte(f.acheteurEmail, 120);
-  const beneficiaireNom   = texte(f.beneficiaireNom, 80);
+  const acheteurNom       = texte(f.acheteurNom, NOM_MAX);
+  const acheteurEmail     = texte(f.acheteurEmail, EMAIL_MAX);
+  const beneficiaireNom   = texte(f.beneficiaireNom, NOM_MAX);
   const destinataire      = f.destinataire === "beneficiaire" ? "beneficiaire" : "acheteur";
-  const beneficiaireEmail = destinataire === "beneficiaire" ? texte(f.beneficiaireEmail, 120) : "";
+  const beneficiaireEmail = destinataire === "beneficiaire" ? texte(f.beneficiaireEmail, EMAIL_MAX) : "";
   const message           = texte(f.message, MESSAGE_MAX);
 
   if (!acheteurNom || !beneficiaireNom) return json({ erreur: "Les noms sont obligatoires." }, 400);

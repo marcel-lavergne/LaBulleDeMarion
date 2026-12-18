@@ -14,6 +14,8 @@ import {
   MONTANT_MAX,
   VALIDITE_MOIS,
   MESSAGE_MAX,
+  NOM_MAX,
+  EMAIL_MAX,
   prixEnNombre,
 } from "../config/cartesCadeaux.js";
 import styles from "./CarteCadeau.module.css";
@@ -203,12 +205,12 @@ export default function CarteCadeau() {
 
           <div className="field" style={{ marginBottom: "1rem" }}>
             <label>Offert à (prénom et nom du bénéficiaire) *</label>
-            <input required placeholder="Camille Martin" value={form.beneficiaireNom} onChange={set("beneficiaireNom")} disabled={envoi} />
+            <input required maxLength={NOM_MAX} placeholder="Camille Martin" value={form.beneficiaireNom} onChange={set("beneficiaireNom")} disabled={envoi} />
           </div>
 
           <div className="field" style={{ marginBottom: "1rem" }}>
             <label>De la part de *</label>
-            <input required placeholder="Marie" value={form.acheteurNom} onChange={set("acheteurNom")} disabled={envoi} />
+            <input required maxLength={NOM_MAX} placeholder="Marie" value={form.acheteurNom} onChange={set("acheteurNom")} disabled={envoi} />
           </div>
 
           <div className="field" style={{ marginBottom: "2rem" }}>
@@ -228,7 +230,7 @@ export default function CarteCadeau() {
 
           <div className="field" style={{ marginBottom: "1rem" }}>
             <label>Votre e-mail *</label>
-            <input type="email" required placeholder="marie@exemple.fr" value={form.acheteurEmail} onChange={set("acheteurEmail")} disabled={envoi} />
+            <input type="email" required maxLength={EMAIL_MAX} placeholder="marie@exemple.fr" value={form.acheteurEmail} onChange={set("acheteurEmail")} disabled={envoi} />
           </div>
 
           <div className={styles.choix}>
@@ -245,7 +247,7 @@ export default function CarteCadeau() {
           {form.destinataire === "beneficiaire" && (
             <div className="field" style={{ marginBottom: "1rem" }}>
               <label>E-mail du bénéficiaire *</label>
-              <input type="email" placeholder="camille@exemple.fr" value={form.beneficiaireEmail} onChange={set("beneficiaireEmail")} disabled={envoi} />
+              <input type="email" maxLength={EMAIL_MAX} placeholder="camille@exemple.fr" value={form.beneficiaireEmail} onChange={set("beneficiaireEmail")} disabled={envoi} />
               <p className={styles.aide}>Vous recevrez aussi une copie de la carte.</p>
             </div>
           )}
