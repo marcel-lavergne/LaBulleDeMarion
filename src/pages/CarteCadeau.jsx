@@ -294,7 +294,7 @@ export default function CarteCadeau() {
           </ul>
           <p className={styles.aide} style={{ marginTop: "1.5rem" }}>
             Une question avant d'offrir ? Appelez-moi au{" "}
-            <a href="tel:+33743714153" className={styles.lien}>07 43 71 41 53</a>.
+            <a href="tel:+33743714153" className={`${styles.lien} ${styles.lienTel}`}>07 43 71 41 53</a>.
           </p>
         </aside>
 

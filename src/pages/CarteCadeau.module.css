@@ -147,6 +147,15 @@
 /* « Une question avant d'offrir ? » : 14 px */
 .infoCol .aide { font-size: 0.875rem; }
 
+/* Lien tel: : zone de toucher de 44 px. Le padding vertical agrandit la zone,
+   la marge négative égale le retire du calcul de la ligne : le texte et
+   l'interligne du paragraphe ne bougent pas. */
+.lienTel {
+  display: inline-block;
+  padding: 12px 0;
+  margin: -12px 0;
+}
+
 .conditions {
   list-style: none;
   padding: 0;
