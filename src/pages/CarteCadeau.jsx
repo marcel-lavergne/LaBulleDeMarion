@@ -250,7 +250,7 @@ export default function CarteCadeau() {
           {form.destinataire === "beneficiaire" && (
             <div className="field" style={{ marginBottom: "1rem" }}>
               <label htmlFor="cc-email-beneficiaire">E-mail du bénéficiaire *</label>
-              <input id="cc-email-beneficiaire" type="email" autoComplete="off" maxLength={EMAIL_MAX} placeholder="camille@exemple.fr" value={form.beneficiaireEmail} onChange={set("beneficiaireEmail")} disabled={envoi} />
+              <input id="cc-email-beneficiaire" type="email" autoComplete="off" required maxLength={EMAIL_MAX} placeholder="camille@exemple.fr" value={form.beneficiaireEmail} onChange={set("beneficiaireEmail")} disabled={envoi} />
               <p className={styles.aide}>Vous recevrez aussi une copie de la carte.</p>
             </div>
           )}
