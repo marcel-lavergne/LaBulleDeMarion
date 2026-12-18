@@ -22,7 +22,7 @@
 }
 
 .copyright {
-  font-size: 0.70rem;
+  font-size: 0.875rem; /* 14 px */
   color: rgba(250, 243, 233, 0.45);
   font-weight: 300;
 }
@@ -39,7 +39,7 @@
   background: none;
   border: none;
   font-family: var(--font-body);
-  font-size: 0.70rem;
+  font-size: 0.875rem; /* 14 px */
   letter-spacing: 0.06em;
   color: rgba(250, 243, 233, 0.50);
   cursor: pointer;

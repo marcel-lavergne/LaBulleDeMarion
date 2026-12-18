@@ -185,7 +185,7 @@ img {
 }
 
 .field label {
-  font-size: var(--text-xs);
+  font-size: 0.875rem; /* 14 px */
   letter-spacing: 0.1em;
   text-transform: lowercase;
   color: var(--color-muted);
@@ -200,7 +200,7 @@ img {
   border: 1px solid color-mix(in srgb, var(--color-terra) 20%, transparent);
   padding: 0.8rem 1rem;
   font-family: var(--font-body);
-  font-size: var(--text-sm);
+  font-size: 1rem; /* 16 px : en dessous, iOS zoome quand on tape */
   color: var(--color-text);
   outline: none;
   border-radius: 0;
@@ -219,13 +219,5 @@ img {
   resize: vertical;
 }
 
-/* ─────────────────────────────────────────────
-   RESPONSIVE GLOBAL — mise à l'échelle douce
-───────────────────────────────────────────── */
-@media (max-width: 600px) {
-  html { font-size: 15px; }
-}
-
-@media (max-width: 380px) {
-  html { font-size: 14px; }
-}
+/* La racine reste à 16 px à toutes les largeurs : la réduire à 15 puis
+   14 px sur mobile rendait les petits textes illisibles en 360 px. */
