@@ -58,6 +58,11 @@
   .tab { padding: 1rem 1.2rem; white-space: nowrap; }
 }
 
+@media (max-width: 400px) {
+  .tabs { justify-content: space-between; }
+  .tab { padding: 1rem 0; }
+}
+
 /* ── Badge "certifié" sur une carte soin ── */
 .certif {
   display: inline-block;
