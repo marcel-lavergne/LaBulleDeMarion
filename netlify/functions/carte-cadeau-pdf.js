@@ -4,8 +4,8 @@
    carte si le numéro (n) ET le jeton secret (t) correspondent.
 ═══════════════════════════════════════════════════════════════ */
 
-import { lireCarte, egalSecurise } from "./_cartes.js";
-import { genererPdf } from "./_pdf.js";
+import { lireCarte, egalSecurise } from "../lib/cartes.js";
+import { genererPdf } from "../lib/pdf.js";
 
 export default async (req) => {
   const params = new URL(req.url).searchParams;

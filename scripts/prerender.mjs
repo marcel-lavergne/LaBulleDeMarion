@@ -131,7 +131,7 @@ for (const s of SOINS) {
   }
 }
 for (const p of PACKS) tarifs[p.id] = { nom: p.name, prix: prix(p.price) };
-writeFileSync(resolve(root, "netlify/functions/_tarifs.json"), JSON.stringify(tarifs, null, 2) + "\n");
-console.log("  tarifs     netlify/functions/_tarifs.json");
+writeFileSync(resolve(root, "netlify/lib/tarifs.json"), JSON.stringify(tarifs, null, 2) + "\n");
+console.log("  tarifs     netlify/lib/tarifs.json");
 
 rmSync(resolve(root, "dist-ssr"), { recursive: true, force: true });

@@ -5,7 +5,7 @@
             invisible tant que tu ne l'as pas validé dans /admin)
 ═══════════════════════════════════════════════════════════════ */
 
-import { readAll, writeAll, json } from "./_data.js";
+import { readAll, writeAll, json } from "../lib/data.js";
 
 export default async (req) => {
   if (req.method === "GET") {

@@ -14,7 +14,7 @@ import {
   EMAILJS_PUBLIC_KEY,
   EMAILJS_TEMPLATE_CARTE,
 } from "../../src/config/email.js";
-import TARIFS from "./_tarifs.json";
+import TARIFS from "./tarifs.json";
 
 /* ── Stockage ──────────────────────────────────────────────────
    Une entrée par carte : « carte/BDM-XXXXXX »
@@ -40,7 +40,7 @@ export async function toutesLesCartes() {
 }
 
 /* ── Tarifs ────────────────────────────────────────────────────
-   _tarifs.json est régénéré à chaque « npm run build » à partir de
+   tarifs.json est régénéré à chaque « npm run build » à partir de
    src/data/soins.js et packs.js : le prix vient TOUJOURS du serveur. */
 export function trouverTarif(id) {
   return TARIFS[id] ?? null; // { nom, prix } ou null
@@ -62,9 +62,9 @@ export function genererJeton() {
   return randomBytes(16).toString("hex");
 }
 
-/* Comparaison à temps constant : définie dans _admin.js,
+/* Comparaison à temps constant : définie dans admin.js,
    ré-exportée ici pour carte-cadeau-pdf. */
-export { egalSecurise } from "./_admin.js";
+export { egalSecurise } from "./admin.js";
 
 /* ── Dates ─────────────────────────────────────────────────────── */
 export function dateFinValidite(depuis = new Date()) {

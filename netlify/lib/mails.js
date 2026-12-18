@@ -6,7 +6,7 @@
 ═══════════════════════════════════════════════════════════════ */
 
 import { CONTACT_EMAIL } from "../../src/config/email.js";
-import { envoyerMail, lienPdf, dateFr, libelleCarte, esc } from "./_cartes.js";
+import { envoyerMail, lienPdf, dateFr, libelleCarte, esc } from "./cartes.js";
 
 const TERRA = "#a2381c";
 const TEXTE = "#2e1f14";

@@ -8,7 +8,7 @@
 
 import Stripe from "stripe";
 import { MONTANT_MIN, MONTANT_MAX, MESSAGE_MAX } from "../../src/config/cartesCadeaux.js";
-import { trouverTarif, json } from "./_cartes.js";
+import { trouverTarif, json } from "../lib/cartes.js";
 
 const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const texte = (v, max) => String(v ?? "").trim().slice(0, max);

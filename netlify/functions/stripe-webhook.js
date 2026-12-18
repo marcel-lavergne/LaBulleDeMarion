@@ -13,8 +13,8 @@ import Stripe from "stripe";
 import {
   store, lireCarte, ecrireCarte,
   genererNumero, genererJeton, dateFinValidite, json,
-} from "./_cartes.js";
-import { envoyerMailsCarte } from "./_mails.js";
+} from "../lib/cartes.js";
+import { envoyerMailsCarte } from "../lib/mails.js";
 
 export default async (req) => {
   if (req.method !== "POST") return json({ erreur: "Méthode non autorisée." }, 405);
