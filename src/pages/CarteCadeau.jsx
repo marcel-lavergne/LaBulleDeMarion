@@ -257,12 +257,12 @@ export default function CarteCadeau() {
 
           <label className={styles.cgv}>
             <input type="checkbox" checked={form.cgv} onChange={set("cgv")} disabled={envoi} />
-            <span>
-              J'ai lu et j'accepte les{" "}
-              <a href="#conditions" className={styles.lien}>conditions d'utilisation</a>
-              {" "}de la carte cadeau.
-            </span>
+            <span>J'ai lu et j'accepte les conditions d'utilisation de la carte cadeau.</span>
           </label>
+          {/* Lien hors du label : le toucher ne doit jamais cocher la case */}
+          <a href="#conditions" className={`${styles.lien} ${styles.lienConditions}`}>
+            Lire les conditions d'utilisation
+          </a>
 
           {erreur && <p className={styles.erreur}>{erreur}</p>}
 

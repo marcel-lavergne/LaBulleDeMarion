@@ -72,7 +72,7 @@
   align-items: center;
   gap: 0.6rem;
   min-height: 44px; /* toute la ligne est cliquable au doigt */
-  margin: 1.5rem 0 1.2rem;
+  margin: 1.5rem 0 0;
   font-size: 0.9375rem; /* 15 px */
   color: var(--color-muted);
   font-weight: 300;
@@ -93,6 +93,18 @@
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* « Lire les conditions d'utilisation » : sous la case, hors du label
+   (le toucher ne coche jamais la case), zone de toucher de 44 px */
+.lienConditions {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 0 1.2rem calc(20px + 0.6rem); /* aligné sur le texte de la case */
+  font-size: 0.9375rem; /* 15 px */
+  color: var(--color-muted);
+  font-weight: 300;
 }
 
 .total {
