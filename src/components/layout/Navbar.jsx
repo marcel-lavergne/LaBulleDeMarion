@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────
    Navbar — La Bulle de Marion
    Desktop : [Logo]  [liens]  [contact]
-   Mobile  : [Logo]  [burger] + menu déroulant
+   Mobile  : [Logo]  [contact] [burger] + menu déroulant
    Les liens sont de vrais <a href> (référencement + nouvel onglet).
 ───────────────────────────────────────────── */
 
@@ -66,7 +66,7 @@ export default function Navbar({ currentPage, navigate, scrolled }) {
         ))}
       </ul>
 
-      {/* ── Bouton Contact (desktop) ── */}
+      {/* ── Bouton Contact (desktop, et à gauche du burger sur mobile) ── */}
       <div className={styles.contactDesktop}>
         <Button variant="fill" size="sm" onClick={() => go("contact")}>
           contact

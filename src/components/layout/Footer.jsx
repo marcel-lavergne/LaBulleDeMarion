@@ -12,6 +12,7 @@ const FOOTER_LINKS = [
   { id: "soins",          label: "Les soins" },
   { id: "accompagnement", label: "L'accompagnement" },
   { id: "temoignages",    label: "Témoignages" },
+  { id: "carte-cadeau",   label: "Cartes cadeaux" },
   { id: "contact",        label: "Contact" },
 ];
 

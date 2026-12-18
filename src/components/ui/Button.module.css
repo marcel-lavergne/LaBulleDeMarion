@@ -16,7 +16,7 @@
 }
 
 /* Sizes */
-.btn--md { padding: 0.75rem 2rem;   font-size: 0.9375rem; } /* 15 px */
+.btn--md { padding: 0.75rem 2rem;   font-size: 0.9375rem; min-height: 44px; } /* 15 px, cible tactile 44 px */
 .btn--sm { padding: 0.52rem 1.3rem; font-size: 0.875rem; }  /* 14 px */
 
 /* Full width */
