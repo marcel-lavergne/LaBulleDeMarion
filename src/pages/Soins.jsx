@@ -56,7 +56,7 @@ export default function Soins({ navigate }) {
               return (
                 <div key={soin.id} id={soin.id} className={`${styles.card} ${isOpen ? styles["card--open"] : ""}`} onClick={() => toggle(soin.id)}>
                   <div className={styles.cardMedia}>
-                    <img className={styles.cardImage} src={soin.image} alt={soin.name} loading="lazy" />
+                    <img className={styles.cardImage} src={soin.image} width={soin.imageSize[0]} height={soin.imageSize[1]} alt={soin.name} loading="lazy" />
                     {soin.certif && <span className={styles.certifBadge}>✓ {soin.certif}</span>}
                     <span className={styles.iconBadge} style={{ background: COLOR_MAP[soin.color] }}>
                       <IconComp size={26} color="#faf3e9" />
@@ -92,6 +92,15 @@ export default function Soins({ navigate }) {
                       {soin.contrindications && (
                         <p className={styles.ci}>⚠ Contre-indications : {soin.contrindications}</p>
                       )}
+                      <Button
+                        variant="fill"
+                        size="md"
+                        className={styles.reserver}
+                        onClick={(e) => { e.stopPropagation(); navigate("contact", null, soin.name); }}
+                        aria-label={`Réserver ce soin : ${soin.name}`}
+                      >
+                        Réserver ce soin
+                      </Button>
                     </div>
                     <p className={styles.toggle}>{isOpen ? "fermer ↑" : "en savoir plus ↓"}</p>
                   </div>
@@ -118,6 +127,15 @@ export default function Soins({ navigate }) {
                   <span className={styles.packPrice}>{pack.price}</span>
                   <span className={styles.packOriginal}>au lieu de {pack.originalPrice}</span>
                 </div>
+                <Button
+                  variant="outline"
+                  size="md"
+                  className={styles.reserver}
+                  onClick={() => navigate("contact", null, pack.name)}
+                  aria-label={`Réserver ce pack : ${pack.name}`}
+                >
+                  Réserver ce pack
+                </Button>
               </div>
             ))}
           </div>

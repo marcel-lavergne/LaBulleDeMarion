@@ -37,7 +37,7 @@ const PAGE_MAP = {
 };
 
 export default function App({ initialPage = "" }) {
-  const { currentPage, displayedPage, pagePhase, curtainClass, navigate } =
+  const { currentPage, displayedPage, reservation, pagePhase, curtainClass, navigate } =
     useNavigation(initialPage);
 
   /* Référence sur le conteneur scrollable */
@@ -90,7 +90,7 @@ export default function App({ initialPage = "" }) {
               au lieu d'une page blanche. La clé réinitialise l'erreur au changement de page. */}
           <ErrorBoundary key={displayedPage} navigate={navigate}>
             <div className={wrapperClass} key={displayedPage}>
-              <PageComponent navigate={navigate} />
+              <PageComponent key={reservation} navigate={navigate} reservation={reservation} />
             </div>
           </ErrorBoundary>
         </main>
