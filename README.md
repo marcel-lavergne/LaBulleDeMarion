@@ -52,8 +52,13 @@ labulledemarion/
 
 ## Envoi des e-mails (formulaire de contact)
 
-Le formulaire envoie les messages par e-mail via **EmailJS** (aucun serveur backend
-nécessaire). Tout est centralisé dans **`src/config/email.js`**.
+La page Contact envoie le formulaire à la fonction **`netlify/functions/contact.js`**, qui
+le vérifie puis envoie l'e-mail via **EmailJS**. Le destinataire et les identifiants sont
+dans **`src/config/email.js`**.
+
+Le nombre d'envois est limité : 5 par heure et par adresse IP, 20 par jour et 100 par mois
+pour tout le site (constantes dans `netlify/lib/contact.js`). `npm start` ne lance pas les
+fonctions : en local, le formulaire affiche une erreur d'envoi.
 
 ### Changer le destinataire des messages
 
@@ -84,8 +89,10 @@ export const EMAILJS_TEMPLATE_ID = "template_xxxxxxx";
 export const EMAILJS_PUBLIC_KEY  = "xxxxxxxxxxxxxxx";
 ```
 
-Tant que ces clés ne sont pas renseignées, le formulaire affiche un message
-d'erreur explicite au lieu de tenter un envoi.
+6. **Account → Security** → autorise l'API hors navigateur, puis enregistre la **Private Key**
+   dans la variable Netlify `EMAILJS_PRIVATE_KEY` (jamais dans le code)
+
+Tant que cette configuration est incomplète, le formulaire affiche une erreur d'envoi.
 
 > Le quota gratuit d'EmailJS est de 200 e-mails/mois, largement suffisant pour démarrer.
 

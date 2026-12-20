@@ -42,8 +42,8 @@ export const EMAILJS_TEMPLATE_CARTE = "template_o89q2jl";
 
 
 /* Vrai uniquement quand les 3 clés ont été renseignées.
-   Tant que c'est faux, le formulaire affiche un message d'attente
-   au lieu d'essayer d'envoyer (utile pendant le développement). */
+   Tant que c'est faux, la page Témoignages n'envoie pas de notification
+   (utile pendant le développement). */
 export const EMAILJS_CONFIGURED =
   EMAILJS_SERVICE_ID  !== "TON_SERVICE_ID"  &&
   EMAILJS_TEMPLATE_ID !== "TON_TEMPLATE_ID" &&

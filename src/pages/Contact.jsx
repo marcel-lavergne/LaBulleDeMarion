@@ -1,20 +1,14 @@
 /* ─────────────────────────────────────────────
    Page — Contact
    Infos personnelles + formulaire (prénom, email, message)
-   Envoi des mails via EmailJS (voir src/config/email.js)
+   Envoi par la fonction du site (voir netlify/functions/contact.js)
 ───────────────────────────────────────────── */
 
 import { useState, useRef } from "react";
-import emailjs from "@emailjs/browser";
 import Button from "../components/ui/Button.jsx";
-import {
-  CONTACT_EMAIL,
-  EMAILJS_SERVICE_ID,
-  EMAILJS_TEMPLATE_ID,
-  EMAILJS_PUBLIC_KEY,
-  EMAILJS_CONFIGURED,
-} from "../config/email.js";
 import styles from "./Contact.module.css";
+
+const API = "/.netlify/functions/contact";
 
 const INITIAL_FORM = { prenom: "", email: "", message: "" };
 
@@ -30,6 +24,7 @@ const STATUS = {
 export default function Contact() {
   const [form, setForm]     = useState(INITIAL_FORM);
   const [status, setStatus] = useState(STATUS.IDLE);
+  const [erreurServeur, setErreurServeur] = useState(""); // raison du refus, donnée par le serveur
   const [piege, setPiege]   = useState("");        // champ caché anti-robot
   const ouvertLe            = useRef(Date.now());  // heure d'arrivée sur la page
 
@@ -52,27 +47,22 @@ export default function Contact() {
       return;
     }
 
-    // Si les clés EmailJS ne sont pas encore renseignées, on prévient.
-    if (!EMAILJS_CONFIGURED) {
-      setStatus(STATUS.ERROR);
-      return;
-    }
-
     setStatus(STATUS.SENDING);
+    setErreurServeur("");
 
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          to_email:   CONTACT_EMAIL,   // destinataire (voir config/email.js)
-          from_name:  form.prenom,
-          from_email: form.email,
-          reply_to:   form.email,
-          message:    form.message,
-        },
-        { publicKey: EMAILJS_PUBLIC_KEY }
-      );
+      const res = await fetch(API, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...form, site_web: piege }),
+      });
+      if (!res.ok) {
+        // Champ refusé ou limite atteinte : on affiche le message du serveur.
+        const data = await res.json().catch(() => null);
+        setErreurServeur(data?.erreur || "");
+        setStatus(STATUS.ERROR);
+        return;
+      }
 
       setStatus(STATUS.SENT);
       setForm(INITIAL_FORM);
@@ -217,9 +207,7 @@ export default function Contact() {
 
               {status === STATUS.ERROR && (
                 <p className={styles.error}>
-                  {EMAILJS_CONFIGURED
-                    ? "L'envoi a échoué. Réessayez ou écrivez directement à contact@labulledemarion.fr."
-                    : "L'envoi de mails n'est pas encore configuré (clés EmailJS manquantes dans src/config/email.js)."}
+                  {erreurServeur || "L'envoi a échoué. Réessayez ou écrivez directement à contact@labulledemarion.fr."}
                 </p>
               )}
 
