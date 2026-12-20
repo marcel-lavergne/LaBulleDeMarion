@@ -5,9 +5,13 @@
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import adminCartes from "../netlify/functions/admin-cartes.js";
-import pdf from "../netlify/functions/carte-cadeau-pdf.js";
 import webhook from "../netlify/functions/stripe-webhook.js";
 import { installerFauxReseau, messageStripe, ancienneCarte, requeteAdmin } from "./outils/faux-reseau.js";
+
+/* Le PDF a besoin de ressources/fichiers.js, absent du dépôt : on le génère
+   comme le fait « npm run build », PUIS on charge la fonction (d'où import()). */
+await import("../scripts/encoder-carte.mjs");
+const { default: pdf } = await import("../netlify/functions/carte-cadeau-pdf.js");
 
 const NUMERO = "BDM-ABCDEF";
 const CLE = `carte/${NUMERO}`;
@@ -52,7 +56,7 @@ test("annuler un remboursement qui n'existe pas : 400", async () => {
   assert.equal((await agir("annuler-remboursement")).status, 400);
 });
 
-test("PDF : jeton vérifié d'abord (404 identique), puis 410 si remboursée", async () => {
+test("PDF : jeton vérifié d'abord (404 identique), puis 410 si remboursée, et 200 après annulation", async () => {
   reseau.poser(CLE, ancienneCarte());
   const mauvaisAvant = await lePdf("b".repeat(32));
   const bonAvant = await lePdf("a".repeat(32));
@@ -66,6 +70,11 @@ test("PDF : jeton vérifié d'abord (404 identique), puis 410 si remboursée", a
   const bon = await lePdf("a".repeat(32));
   assert.equal(bon.status, 410);
   assert.equal(await bon.text(), "Cette carte n'est plus valable, contactez Marion");
+
+  assert.equal((await agir("annuler-remboursement")).status, 200);
+  const retour = await lePdf("a".repeat(32));
+  assert.equal(retour.status, 200);
+  assert.equal(retour.headers.get("content-type"), "application/pdf");
 });
 
 test("webhook : carte remboursée, 200 sans mail, « remboursee » conservé", async () => {
