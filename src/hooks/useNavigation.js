@@ -40,12 +40,14 @@ export function useNavigation(initialPage) {
 
   const [currentPage,   setCurrentPage]   = useState(startPage);
   const [displayedPage, setDisplayedPage] = useState(startPage);
+  const [reservation,   setReservation]   = useState("");          // soin ou pack à réserver (page Contact)
   const [pagePhase,     setPagePhase]     = useState("visible");  // "entering" | "visible"
   const [curtainClass,  setCurtainClass]  = useState(null);        // null | "in" | "out"
 
   const timers        = useRef([]);
   const pendingAnchor = useRef(null);
   const currentRef    = useRef(startPage); // évite les fermetures périmées dans popstate
+  const reservationRef = useRef("");
 
   const schedule = (fn, delay) => {
     const id = setTimeout(fn, delay);
@@ -64,10 +66,13 @@ export function useNavigation(initialPage) {
 
   /* Cœur de la navigation.
      push = true  -> on ajoute une entrée d'historique (clic normal)
-     push = false -> on NE ré-empile PAS (déclenché par le bouton retour) */
-  const goTo = useCallback((targetPage, { anchor = null, push = true } = {}) => {
+     push = false -> on NE ré-empile PAS (déclenché par le bouton retour)
+     reservation  -> gardé dans l'entrée d'historique : Précédent et Suivant
+                     retrouvent le bon message, un clic dans le menu n'en a pas */
+  const goTo = useCallback((targetPage, { anchor = null, push = true, reservation = "" } = {}) => {
     // Déjà sur la page -> on se contente de défiler vers l'ancre
-    if (targetPage === currentRef.current) {
+    // (sauf si l'historique mène à une autre réservation)
+    if (targetPage === currentRef.current && (push || reservation === reservationRef.current)) {
       scrollToAnchor(anchor);
       return;
     }
@@ -75,6 +80,7 @@ export function useNavigation(initialPage) {
     clearTimers();
     pendingAnchor.current = anchor;
     currentRef.current = targetPage;
+    reservationRef.current = reservation;
 
     // 1 — le rideau descend
     setCurtainClass("in");
@@ -83,11 +89,12 @@ export function useNavigation(initialPage) {
     schedule(() => {
       setDisplayedPage(targetPage);
       setCurrentPage(targetPage);
+      setReservation(reservation);
       setPagePhase("entering");
 
       if (push) {
         window.history.pushState(
-          { page: targetPage, anchor },
+          { page: targetPage, anchor, reservation },
           "",
           buildUrl(targetPage, anchor)
         );
@@ -108,9 +115,10 @@ export function useNavigation(initialPage) {
     schedule(() => setCurtainClass(null), CURTAIN_DURATION * 2 + 100);
   }, []);
 
-  /* API publique : navigate("soins") ou navigate("soins", "mon-ancre") */
+  /* API publique : navigate("soins") ou navigate("soins", "mon-ancre")
+     ou navigate("contact", null, "Nom du soin") pour un message déjà écrit */
   const navigate = useCallback(
-    (targetPage, anchor = null) => goTo(targetPage, { anchor, push: true }),
+    (targetPage, anchor = null, reservation = "") => goTo(targetPage, { anchor, push: true, reservation }),
     [goTo]
   );
 
@@ -125,7 +133,8 @@ export function useNavigation(initialPage) {
     const onPopState = (e) => {
       const targetPage = e.state?.page || pageFromLocation();
       const anchor     = e.state?.anchor || null;
-      goTo(targetPage, { anchor, push: false }); // push:false sinon boucle infinie
+      const reservation = e.state?.reservation || "";
+      goTo(targetPage, { anchor, push: false, reservation }); // push:false sinon boucle infinie
     };
 
     window.addEventListener("popstate", onPopState);
@@ -136,5 +145,5 @@ export function useNavigation(initialPage) {
     applyMeta(currentPage);
     trackPage(metaFor(currentPage).title);
   }, [currentPage]);
-  return { currentPage, displayedPage, pagePhase, curtainClass, navigate };
+  return { currentPage, displayedPage, reservation, pagePhase, curtainClass, navigate };
 }

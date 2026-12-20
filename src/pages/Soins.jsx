@@ -92,6 +92,15 @@ export default function Soins({ navigate }) {
                       {soin.contrindications && (
                         <p className={styles.ci}>⚠ Contre-indications : {soin.contrindications}</p>
                       )}
+                      <Button
+                        variant="fill"
+                        size="md"
+                        className={styles.reserver}
+                        onClick={(e) => { e.stopPropagation(); navigate("contact", null, soin.name); }}
+                        aria-label={`Réserver ce soin : ${soin.name}`}
+                      >
+                        Réserver ce soin
+                      </Button>
                     </div>
                     <p className={styles.toggle}>{isOpen ? "fermer ↑" : "en savoir plus ↓"}</p>
                   </div>
@@ -118,6 +127,15 @@ export default function Soins({ navigate }) {
                   <span className={styles.packPrice}>{pack.price}</span>
                   <span className={styles.packOriginal}>au lieu de {pack.originalPrice}</span>
                 </div>
+                <Button
+                  variant="outline"
+                  size="md"
+                  className={styles.reserver}
+                  onClick={() => navigate("contact", null, pack.name)}
+                  aria-label={`Réserver ce pack : ${pack.name}`}
+                >
+                  Réserver ce pack
+                </Button>
               </div>
             ))}
           </div>

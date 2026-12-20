@@ -22,7 +22,9 @@
 .cardPrice { font-size: .82rem; font-weight: 500; color: var(--color-terra); white-space: nowrap; }
 .cardMeta { font-size: .7rem; color: var(--color-rose); letter-spacing: .06em; font-weight: 300; margin-bottom: .6rem; }
 .cardLieu { font-size: .7rem; color: var(--color-terra); font-weight: 400; margin: -.3rem 0 .6rem; }
-.accordion { overflow: hidden; transition: max-height .45s cubic-bezier(.4,0,.2,1); }
+/* Fermé : caché aussi au clavier et aux lecteurs d'écran, une fois replié */
+.accordion { overflow: hidden; visibility: hidden; transition: max-height .45s cubic-bezier(.4,0,.2,1), visibility .45s; }
+.card--open .accordion { visibility: visible; }
 .desc { font-size: .78rem; line-height: 1.8; color: var(--color-muted); font-weight: 300; padding-top: .8rem; border-top: 1px solid color-mix(in srgb,var(--color-terra) 12%,transparent); margin-bottom: 1rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
 .tag { font-size: .65rem; padding: .18rem .65rem; border: 1px solid color-mix(in srgb,var(--color-terra) 25%,transparent); color: var(--color-muted); border-radius: 99px; }
@@ -35,6 +37,9 @@
 .encart { font-size: .74rem; line-height: 1.75; color: var(--color-text); font-weight: 300; background: var(--color-lin); border-left: 2px solid var(--color-terra); padding: .8rem 1rem; margin-bottom: .8rem; }
 .ci { font-size: .68rem; color: var(--color-rose); font-style: italic; padding-top: .7rem; border-top: 1px dashed color-mix(in srgb,var(--color-rose) 45%,transparent); line-height: 1.7; font-weight: 300; }
 .toggle { font-size: .68rem; color: var(--color-terra); margin-top: .8rem; letter-spacing: .06em; }
+
+/* Boutons « Réserver ce soin » et « Réserver ce pack » */
+.reserver { margin-top: 1.2rem; }
 
 /* Packs */
 .packsIntro { padding: 2.5rem 8vw 1.5rem; text-align: center; color: var(--color-muted); font-size: .88rem; }
@@ -54,6 +59,7 @@
 @media (max-width: 768px) {
   .grid { grid-template-columns: 1fr; }
   .packsGrid { grid-template-columns: 1fr; }
+  .reserver { width: 100%; }
   .tabs { padding: 0 4vw; overflow-x: auto; }
   .tab { padding: 1rem 1.2rem; white-space: nowrap; }
 }

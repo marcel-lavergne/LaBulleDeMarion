@@ -104,7 +104,13 @@ const sub = `${soin.duration} · ${soin.formules ? "dès " : ""}${soin.price}`;
         <img src={bandImg} width={896} height={1344} alt="Massage prénatal, mains posées sur le ventre" />
         <div className={styles.prenatalOverlay}>
           <h2 className={styles.prenatalTitle}>Massage prénatal</h2>
-          <Button variant="ghost" onClick={() => navigate("contact")}>Réserver ce soin</Button>
+          <Button
+            variant="ghost"
+            onClick={() => navigate("contact", null, "Massage prénatal")}
+            aria-label="Réserver ce soin : Massage prénatal"
+          >
+            Réserver ce soin
+          </Button>
         </div>
       </div>
 

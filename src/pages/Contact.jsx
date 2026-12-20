@@ -14,6 +14,7 @@ import {
   EMAILJS_PUBLIC_KEY,
   EMAILJS_CONFIGURED,
 } from "../config/email.js";
+import { messageReservation } from "../config/reservation.js";
 import styles from "./Contact.module.css";
 
 const INITIAL_FORM = { prenom: "", email: "", message: "" };
@@ -27,8 +28,9 @@ const STATUS = {
   ERROR_LIEN: "error_lien",
 };
 
-export default function Contact() {
-  const [form, setForm]     = useState(INITIAL_FORM);
+/* reservation : nom du soin ou du pack choisi, vide si on arrive par le menu */
+export default function Contact({ reservation = "" }) {
+  const [form, setForm]     = useState(() => ({ ...INITIAL_FORM, message: messageReservation(reservation) }));
   const [status, setStatus] = useState(STATUS.IDLE);
   const [piege, setPiege]   = useState("");        // champ caché anti-robot
   const ouvertLe            = useRef(Date.now());  // heure d'arrivée sur la page

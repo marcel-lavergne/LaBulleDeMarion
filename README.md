@@ -48,7 +48,8 @@ labulledemarion/
 - **Les soins** — onglets : *Les soins* (accordéon) · *Packs* · *Cartes cadeaux*
 - **L'accompagnement** — philosophie du soin à domicile
 - **Témoignages** — retours clients
-- **Contact** — coordonnées + formulaire
+- **Contact** — coordonnées + formulaire (message déjà écrit quand on arrive par
+  « Réserver ce soin » ou « Réserver ce pack », voir `src/config/reservation.js`)
 
 ## Envoi des e-mails (formulaire de contact)
 
