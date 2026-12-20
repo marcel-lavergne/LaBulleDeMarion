@@ -43,6 +43,12 @@ afterEach(() => {
 const requete = (corps) =>
   new Request("http://localhost/.netlify/functions/temoignages", { method: "POST", body: JSON.stringify(corps) });
 
+const requeteContact = () =>
+  new Request("http://localhost/.netlify/functions/contact", {
+    method: "POST",
+    body: JSON.stringify({ prenom: "Marie", email: "marie@exemple.fr", message: "Bonjour" }),
+  });
+
 const deposer = (champs = {}, ip = IP) =>
   traiterTemoignages(requete({ ...VALIDE, ...champs }), { ip }, {
     lire: async () => structuredClone(temoignages),
@@ -156,11 +162,27 @@ test("échec d'EmailJS : enregistré, seulement le code HTTP au journal", async 
   assert.deepEqual(journal, ["Témoignages — EmailJS : 422", "Témoignages — EmailJS : sans réponse"]);
 });
 
+test("délai dépassé : 3 s pour la notification, 8 s pour le contact, dépôt enregistré", async (t) => {
+  // Le délai demandé est noté, puis écourté pour ne pas attendre.
+  const delais = [];
+  t.mock.method(AbortSignal, "timeout", (ms) => {
+    delais.push(ms);
+    const c = new AbortController();
+    setTimeout(() => c.abort(new DOMException("délai", "TimeoutError")), 5);
+    return c.signal;
+  });
+  globalThis.fetch = (url, { signal }) =>
+    new Promise((_, rejeter) => signal.addEventListener("abort", () => rejeter(signal.reason)));
+
+  assert.equal((await deposer()).status, 201);
+  assert.equal(temoignages.length, 1);
+  assert.deepEqual(journal, ["Témoignages — EmailJS : sans réponse"]);
+
+  assert.equal((await traiterContact(requeteContact(), { ip: IP }, ouvrirStore, T0)).status, 502);
+  assert.deepEqual(delais, [3000, 8000]);
+});
+
 test("le compteur est commun avec le formulaire de contact", async () => {
   for (let i = 0; i < PAR_HEURE_ET_IP; i++) await deposer();
-  const contact = new Request("http://localhost/.netlify/functions/contact", {
-    method: "POST",
-    body: JSON.stringify({ prenom: "Marie", email: "marie@exemple.fr", message: "Bonjour" }),
-  });
-  assert.equal((await traiterContact(contact, { ip: IP }, ouvrirStore, T0)).status, 429);
+  assert.equal((await traiterContact(requeteContact(), { ip: IP }, ouvrirStore, T0)).status, 429);
 });

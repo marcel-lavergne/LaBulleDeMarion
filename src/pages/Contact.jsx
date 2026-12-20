@@ -27,11 +27,13 @@ export default function Contact() {
   const [erreurServeur, setErreurServeur] = useState(""); // raison du refus, donnée par le serveur
   const [piege, setPiege]   = useState("");        // champ caché anti-robot
   const ouvertLe            = useRef(Date.now());  // heure d'arrivée sur la page
+  const envoiEnCours        = useRef(false);       // verrou immédiat contre le double clic
 
   const set = (key) => (e) => setForm(prev => ({ ...prev, [key]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (envoiEnCours.current) return;
 
     /* ── Anti-spam ──
        Un robot remplit le champ caché, ou envoie en moins de 3 secondes :
@@ -47,6 +49,7 @@ export default function Contact() {
       return;
     }
 
+    envoiEnCours.current = true;
     setStatus(STATUS.SENDING);
     setErreurServeur("");
 
@@ -70,6 +73,8 @@ export default function Contact() {
     } catch (err) {
       console.error("Échec de l'envoi du message :", err);
       setStatus(STATUS.ERROR);
+    } finally {
+      envoiEnCours.current = false;
     }
   };
 

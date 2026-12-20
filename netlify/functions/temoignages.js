@@ -15,6 +15,9 @@ import { readAll, writeAll, json } from "../lib/data.js";
    on refuse les nouveaux dépôts (protection contre le remplissage). */
 const EN_ATTENTE_MAX = 50;
 
+/* Plus court que pour le contact : le visiteur attend la fin de cet envoi. */
+const DELAI_NOTIFICATION_MS = 3000;
+
 /* Prévient qu'un témoignage attend d'être validé. Ne lève jamais d'erreur :
    le témoignage est déjà enregistré, la notification est facultative.
    Les envois comptent dans la même limite que le formulaire de contact. */
@@ -33,7 +36,7 @@ async function notifier({ author, detail, text }, ip, ouvrirStore, maintenant) {
       prenom: author.replace(new RegExp(CONTROLE, "gu"), "") || "Témoignage",
       email: CONTACT_EMAIL,
       message: `NOUVEAU TÉMOIGNAGE EN ATTENTE (à valider dans /admin)\n\nAuteur : ${author}\nSoin : ${detail || "—"}\n\n${text}`,
-    });
+    }, DELAI_NOTIFICATION_MS);
   } catch { code = "sans réponse"; }
   if (!(code >= 200 && code < 300)) console.error("Témoignages — EmailJS :", code);
 }

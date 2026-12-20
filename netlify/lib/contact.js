@@ -110,11 +110,11 @@ export async function compterEssai(store, ip, maintenant) {
 /* ── Envoi via EmailJS (API REST) ──────────────────────────────
    Destinataire et modèle sont fixés ici ; le sujet est dans le modèle.
    Renvoie le code HTTP d'EmailJS. */
-export async function envoyer({ prenom, email, message }) {
+export async function envoyer({ prenom, email, message }, delaiMs = DELAI_EMAILJS_MS) {
   const reponse = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    signal: AbortSignal.timeout(DELAI_EMAILJS_MS),
+    signal: AbortSignal.timeout(delaiMs),
     body: JSON.stringify({
       service_id: EMAILJS_SERVICE_ID,
       template_id: EMAILJS_TEMPLATE_ID,
