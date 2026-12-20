@@ -19,7 +19,9 @@ import TARIFS from "./tarifs.json" with { type: "json" };
 /* ── Stockage ──────────────────────────────────────────────────
    Une entrée par carte : « carte/BDM-XXXXXX »
    + une entrée par paiement Stripe : « session/cs_... » → numéro
-   (sert à ne jamais créer deux cartes pour le même paiement) */
+   (sert à ne jamais créer deux cartes pour le même paiement)
+   + une entrée par carte pour ses mails : « mails/BDM-XXXXXX »
+     → { <nom du mail>: date d'envoi } */
 export function store() {
   return getStore({ name: "cartes-cadeaux", consistency: "strong" });
 }
@@ -30,6 +32,34 @@ export async function lireCarte(numero) {
 
 export async function ecrireCarte(carte) {
   await store().setJSON(`carte/${carte.numero}`, carte);
+}
+
+/* Écrit une entrée seulement si la clé est libre, puis la relit :
+   c'est la valeur relue qui fait foi, pas la réponse à l'écriture.
+   • relue = la nôtre                  → renvoyée
+   • relue différente mais acceptable  → renvoyée (elle remplace la nôtre)
+   • rien, ou valeur non acceptable    → erreur
+   set() et non setJSON() : avec @netlify/blobs 10.x, seul set()
+   transmet la condition onlyIfNew. */
+export async function ecrireSiNouveau(cle, valeur, acceptable) {
+  const s = store();
+  await s.set(cle, JSON.stringify(valeur), { onlyIfNew: true });
+  const relue = await s.get(cle, { type: "json" });
+  if (!relue) throw new Error(`Écriture non confirmée : ${cle}`);
+  if (!acceptable(relue)) throw new Error(`Entrée déjà prise : ${cle}`);
+  return relue;
+}
+
+/* Mails déjà partis pour une carte : { <nom du mail>: date d'envoi } */
+export async function lireMails(numero) {
+  return (await store().get(`mails/${numero}`, { type: "json" })) || {};
+}
+
+/* Relit l'entrée juste avant d'écrire, pour garder ce qu'un autre
+   envoi aurait noté entre-temps. */
+export async function noterMail(numero, nom) {
+  const mails = await lireMails(numero);
+  await store().setJSON(`mails/${numero}`, { ...mails, [nom]: new Date().toISOString() });
 }
 
 export async function toutesLesCartes() {

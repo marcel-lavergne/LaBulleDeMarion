@@ -6,7 +6,7 @@
 ═══════════════════════════════════════════════════════════════ */
 
 import { CONTACT_EMAIL } from "../../src/config/email.js";
-import { envoyerMail, lienPdf, dateFr, libelleCarte, esc } from "./cartes.js";
+import { envoyerMail, lireMails, noterMail, lienPdf, dateFr, libelleCarte, esc } from "./cartes.js";
 
 const TERRA = "#a2381c";
 const TEXTE = "#2e1f14";
@@ -112,10 +112,37 @@ export async function renvoyerCarte(carte) {
   await envoyerMail(mailCarte(carte));
 }
 
-/* Envoie tous les mails d'une carte. Lève une erreur si l'un échoue. */
+/* Les mails à envoyer pour une carte : nom (noté une fois parti) → contenu */
+function mailsPrevus(carte) {
+  const mails = { carte: mailCarte };
+  if (carte.destinataire === "beneficiaire") mails.confirmation = mailConfirmationAcheteur;
+  mails.marion = mailMarion;
+  return mails;
+}
+
+/* Tous les mails de la carte sont-ils partis ?
+   Les anciennes cartes le disent elles-mêmes (mails.envoyes) ;
+   pour les autres, c'est noté à part (« mails/<numero> »). */
+export async function mailsPartis(carte) {
+  if (carte.mails?.envoyes) return true;
+  const partis = await lireMails(carte.numero);
+  return Object.keys(mailsPrevus(carte)).every((nom) => partis[nom]);
+}
+
+/* Envoie les mails qui manquent encore et note chacun dès qu'il est parti.
+   Les essaie tous, puis lève une erreur si l'un n'a pas pu partir ou être noté. */
 export async function envoyerMailsCarte(carte) {
-  const mails = [mailCarte(carte)];
-  if (carte.destinataire === "beneficiaire") mails.push(mailConfirmationAcheteur(carte));
-  mails.push(mailMarion(carte));
-  for (const m of mails) await envoyerMail(m);
+  if (carte.mails?.envoyes) return;
+  const partis = await lireMails(carte.numero);
+  const echecs = [];
+  for (const [nom, contenu] of Object.entries(mailsPrevus(carte))) {
+    if (partis[nom]) continue;
+    try {
+      await envoyerMail(contenu(carte));
+      await noterMail(carte.numero, nom);
+    } catch (err) {
+      echecs.push(`${nom} (${err.message})`);
+    }
+  }
+  if (echecs.length) throw new Error(`Mails à reprendre : ${echecs.join(", ")}`);
 }

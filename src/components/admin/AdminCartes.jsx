@@ -2,7 +2,8 @@
    Admin — suivi des cartes cadeaux
    Qui a payé, pour qui, quel soin, numéro du bon, statut, solde.
    Actions : voir le PDF, marquer utilisée / déduire un montant,
-   annuler la dernière utilisation, prolonger, renvoyer le mail.
+   annuler la dernière utilisation, prolonger, renvoyer le mail,
+   marquer remboursée (ou revenir en arrière).
 ───────────────────────────────────────────── */
 
 import { useState, useEffect } from "react";
@@ -14,8 +15,9 @@ const PDF = "/.netlify/functions/carte-cadeau-pdf";
 const dateFr = (iso) => new Date(iso).toLocaleDateString("fr-FR");
 const expiree = (c) => c.statut === "valide" && new Date(c.expireLe) < new Date();
 
-/* Statut affiché : utilisée, expirée, entamée (montant libre) ou valide */
+/* Statut affiché : remboursée, utilisée, expirée, entamée (montant libre) ou valide */
 function statut(c) {
+  if (c.remboursee)            return { texte: "remboursée", classe: styles.badgeRouge };
   if (c.statut === "utilisee") return { texte: "utilisée", classe: styles.badgeGris };
   if (expiree(c))              return { texte: "expirée",  classe: styles.badgeRouge };
   if (c.type === "montant" && c.solde < c.montant) return { texte: "entamée", classe: styles.badgeOr };
@@ -69,13 +71,15 @@ export default function AdminCartes({ headers }) {
     const texte = [c.numero, c.acheteur.nom, c.acheteur.email, c.beneficiaire.nom, c.beneficiaire.email, c.offreNom]
       .join(" ").toLowerCase();
     if (q && !texte.includes(q)) return false;
+    if (filtre === "remboursees") return Boolean(c.remboursee);
+    if (c.remboursee) return filtre === "toutes";
     if (filtre === "valides")   return c.statut === "valide" && !expiree(c);
     if (filtre === "utilisees") return c.statut === "utilisee";
     if (filtre === "expirees")  return expiree(c);
     return true;
   });
 
-  const totalVendu = cartes.filter((c) => !c.stripe?.test).reduce((s, c) => s + c.montant, 0);
+  const totalVendu = cartes.filter((c) => !c.stripe?.test && !c.remboursee).reduce((s, c) => s + c.montant, 0);
   const set = (k) => (e) => setSaisie((s) => ({ ...s, [k]: e.target.value }));
 
   return (
@@ -92,12 +96,14 @@ export default function AdminCartes({ headers }) {
           <option value="valides">Valides</option>
           <option value="utilisees">Utilisées</option>
           <option value="expirees">Expirées</option>
+          <option value="remboursees">Remboursées</option>
         </select>
         <button type="button" className={styles.lien} onClick={charger} disabled={busy}>
           {busy ? "…" : "Rafraîchir"}
         </button>
       </div>
-      <p className={styles.resume}>Total vendu (hors tests) : <strong>{totalVendu} €</strong></p>
+      <p className={styles.resume}>Total vendu (hors tests et cartes remboursées) : <strong>{totalVendu} €</strong></p>
+      <p className={styles.resume}>Avant chaque soin, vérifiez ici que la carte est toujours valable.</p>
 
       {error && <p className={styles.erreur}>{error}</p>}
       {info && <p className={styles.info}>{info}</p>}
@@ -107,7 +113,7 @@ export default function AdminCartes({ headers }) {
         const s = statut(c);
         const open = ouverte === c.numero;
         return (
-          <div key={c.numero} className={styles.carte}>
+          <div key={c.numero} className={`${styles.carte} ${c.remboursee ? styles.carteRemboursee : ""}`}>
             {/* ── Résumé (cliquable) ── */}
             <button type="button" className={styles.entete} onClick={() => { setOuverte(open ? null : c.numero); setSaisie({ montant: "", note: "", date: "" }); }}>
               <span className={styles.numero}>{c.numero}</span>
@@ -120,6 +126,7 @@ export default function AdminCartes({ headers }) {
             </button>
             <p className={styles.sous}>
               {c.offreNom} · acheté le {dateFr(c.createdAt)} · valable jusqu'au {dateFr(c.expireLe)}
+              {c.remboursee && <strong> · remboursée le {dateFr(c.remboursee)}, ne plus accepter</strong>}
             </p>
 
             {/* ── Détail ── */}
@@ -151,7 +158,7 @@ export default function AdminCartes({ headers }) {
                 )}
 
                 {/* Utiliser la carte */}
-                {c.statut === "valide" && (
+                {c.statut === "valide" && !c.remboursee && (
                   <div className={styles.ligneAction}>
                     {c.type === "montant" && (
                       <input type="number" min="1" max={c.solde} placeholder="€" className={styles.petit} value={saisie.montant} onChange={set("montant")} />
@@ -170,7 +177,7 @@ export default function AdminCartes({ headers }) {
                   </div>
                 )}
 
-                <div className={styles.ligneAction}>
+                {!c.remboursee && <div className={styles.ligneAction}>
                   <a className={styles.lien} href={`${PDF}?n=${c.numero}&t=${c.jeton}`} target="_blank" rel="noreferrer">Voir le PDF</a>
                   <button type="button" className={styles.lien} disabled={busy}
                     onClick={() => window.confirm("Renvoyer la carte par e-mail ?") && agir(c.numero, "renvoyer", {}, "POST")}>
@@ -188,6 +195,24 @@ export default function AdminCartes({ headers }) {
                       onClick={() => agir(c.numero, "prolonger", { date: saisie.date })}>
                       Changer la date de fin
                     </button>
+                  </span>
+                </div>}
+
+                {/* Remboursement : simple marque dans l'admin, rien n'est fait dans Stripe */}
+                <div className={styles.ligneAction}>
+                  {c.remboursee ? (
+                    <button type="button" className={styles.lien} disabled={busy}
+                      onClick={() => window.confirm(`Annuler la marque « remboursée » de ${c.numero} ? La carte redeviendra comme avant.`) && agir(c.numero, "annuler-remboursement")}>
+                      Annuler « remboursée »
+                    </button>
+                  ) : (
+                    <button type="button" className={styles.lien} disabled={busy}
+                      onClick={() => window.confirm(`Marquer ${c.numero} comme remboursée ?\n\nAucun remboursement n'est fait dans Stripe : il faut le faire là-bas.\nLa carte déjà reçue peut encore être présentée : vérifiez-la ici avant chaque soin.`) && agir(c.numero, "rembourser")}>
+                      Marquer remboursée
+                    </button>
+                  )}
+                  <span className={styles.aide}>
+                    Aucun remboursement n'est fait dans Stripe. Vérifiez la carte ici avant chaque soin.
                   </span>
                 </div>
               </div>
