@@ -11,6 +11,7 @@ import styles from "./Button.module.css";
  * @param {"sm"|"md"} props.size
  * @param {function} props.onClick
  * @param {boolean} props.fullWidth
+ * @param {string} props.aria-label  nom lu par les lecteurs d'écran, si le texte ne suffit pas
  */
 export default function Button({
   children,
@@ -20,6 +21,7 @@ export default function Button({
   fullWidth = false,
   type = "button",
   className = "",
+  "aria-label": ariaLabel,
 }) {
   const classes = [
     styles.btn,
@@ -32,7 +34,7 @@ export default function Button({
     .join(" ");
 
   return (
-    <button type={type} className={classes} onClick={onClick}>
+    <button type={type} className={classes} onClick={onClick} aria-label={ariaLabel}>
       {children}
     </button>
   );

@@ -2,27 +2,30 @@
    Data — Soins
    Source : Site_internet_la_bulle_de_marion.docx
    Les images sont importées puis associées à chaque soin.
+   imageSize = [largeur, hauteur] du fichier en pixels : à mettre à jour
+   si on change la photo.
 ───────────────────────────────────────────── */
 
-import imgRebozo       from "../assets/soin-rebozo.jpg";
+import imgRebozo       from "../assets/soin-rebozo.webp";
 import imgPrenatal     from "../assets/soin-massage-prenatal.jpg";
-import imgPostnatal    from "../assets/soin-massage-postnatal.jpg";
-import imgBassin       from "../assets/soin-serrage-bassin.jpg";
+import imgPostnatal    from "../assets/soin-massage-postnatal.webp";
+import imgBassin       from "../assets/soin-serrage-bassin.webp";
 import imgBainEnv      from "../assets/soin-bain-enveloppe.jpg";
 import imgBainThera    from "../assets/soin-bain-therapeutique.jpg";
 import imgMassageBebe  from "../assets/soin-massage-bebe.jpg";
 import imgAtelier      from "../assets/soin-atelier-bebe.jpg";
 import imgVentre       from "../assets/soin-maux-ventre.jpg";
 import imgEnfant from "../assets/soin-massage-enfant.jpg";
-import imgHeadSpa from "../assets/soin-head-massage.jpg";
-import imgHeadSpaSkin from "../assets/soin-head-skin-to-skin-massage.png";
-import imgBulle from "../assets/soin-bulle-douceur.jpg";
+import imgHeadSpa from "../assets/soin-head-massage.webp";
+import imgHeadSpaSkin from "../assets/soin-head-skin-to-skin-massage.webp";
+import imgBulle from "../assets/soin-bulle-douceur.webp";
 
 export const SOINS = [
   {
     id: "rebozo",
     icon: "flower",
     image: imgRebozo,
+    imageSize: [912, 1182],
     name: "Rituel Rebozo",
     duration: "3h00",
     price: "220€",
@@ -49,6 +52,7 @@ export const SOINS = [
     id: "prenatal",
     icon: "drops",
     image: imgPrenatal,
+    imageSize: [912, 1149],
     name: "Massage prénatal",
     duration: "2h",
     price: "120€",
@@ -70,6 +74,7 @@ export const SOINS = [
     id: "bulle-douceur-prenatale",
     icon: "flower",
     image: imgBulle,
+    imageSize: [1408, 768],
     name: "Une bulle de douceur prénatale",
     duration: "1h15",
     price: "100€",
@@ -104,6 +109,7 @@ export const SOINS = [
     id: "postnatal",
     icon: "feet",
     image: imgPostnatal,
+    imageSize: [1408, 768],
     name: "Massage post-natal",
     duration: "1h30",
     price: "100€",
@@ -123,6 +129,7 @@ export const SOINS = [
     id: "bassin",
     icon: "clover",
     image: imgBassin,
+    imageSize: [960, 1098],
     name: "Serrage du bassin",
     duration: "1h15",
     price: "70€",
@@ -143,6 +150,7 @@ export const SOINS = [
     encart: "Parce que ces premiers moments sont uniques et éphémères, La Bulle de Marion s'associe à un photographe professionnel pour vous proposer des séances photos exclusives pendant le bain enveloppé ou le thalasso bain bébé. Un merveilleux moyen de graver ces instants suspendus en images. N'hésitez pas à me contacter si vous êtes intéressés.",
     icon: "drops",
     image: imgBainEnv,
+    imageSize: [896, 1344],
     name: "Bain enveloppé",
     duration: "1h30",
     price: "90€",
@@ -165,6 +173,7 @@ export const SOINS = [
     encart: "Parce que ces premiers moments sont uniques et éphémères, La Bulle de Marion s'associe à un photographe professionnel pour vous proposer des séances photos exclusives pendant le bain enveloppé ou le thalasso bain bébé. Un merveilleux moyen de graver ces instants suspendus en images. N'hésitez pas à me contacter si vous êtes intéressés.",
     icon: "flower",
     image: imgBainThera,
+    imageSize: [896, 1344],
     name: "Thalasso bain bébé",
     certif: "Certifié par Sonia Krief",
     duration: "1h30",
@@ -186,6 +195,7 @@ export const SOINS = [
     id: "massage-bebe-accompagnement",
     icon: "feet",
     image: imgMassageBebe,
+    imageSize: [800, 800],
     name: "Accompagnement massage bébé",
     duration: "3 séances d'1h",
     price: "150€",
@@ -206,6 +216,7 @@ export const SOINS = [
     id: "atelier-decouverte",
     icon: "clover",
     image: imgAtelier,
+    imageSize: [800, 1200],
     name: "Atelier découverte massage bébé",
     duration: "1h",
     price: "55€",
@@ -225,6 +236,7 @@ export const SOINS = [
     id: "maux-de-ventre",
     icon: "drops",
     image: imgVentre,
+    imageSize: [1024, 1024],
     name: "Massage spécial maux de ventre",
     duration: "1h",
     price: "55€",
@@ -245,6 +257,7 @@ export const SOINS = [
   id: "massage-enfant",
   icon: "feet",
   image: imgEnfant,
+  imageSize: [1240, 848],
   name: "Massage enfant",
   duration: "1h",
   price: "55€",
@@ -265,6 +278,7 @@ export const SOINS = [
   lieu: "Uniquement à la Symphonie des Mains (Massy)",
   icon: "head",
   image: imgHeadSpa,
+  imageSize: [640, 569],
   name: "Head Spa",
   duration: "1h30",
   price: "110€",
@@ -286,6 +300,7 @@ export const SOINS = [
   lieu: "Uniquement à la Symphonie des Mains (Massy)",
   icon: "head-skin",
   image: imgHeadSpaSkin,
+  imageSize: [478, 640],
   name: "Head Spa peau à peau",
   duration: "1h30",
   price: "130€",

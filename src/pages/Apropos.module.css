@@ -8,7 +8,7 @@
 .pillarsGrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5px; background: color-mix(in srgb, var(--color-terra) 20%, transparent); }
 .pillarCard { padding: 3rem 2.5rem; }
 .pillarTitle { font-family: var(--font-display); font-size: 1.55rem; color: var(--color-lin); margin: 1.2rem 0 1rem; }
-.pillarMot { font-size: .8rem; color: rgba(250,243,233,.8); font-weight: 300; margin-bottom: .3rem; }
+.pillarMot { font-size: .8125rem; color: var(--color-lin); font-weight: 300; margin-bottom: .3rem; }
 @media (max-width: 768px) {
   .split { grid-template-columns: 1fr; }
   .image { height: 60vw; }

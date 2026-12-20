@@ -30,7 +30,7 @@
   border-radius: 999px;
   background: var(--color-terra);
   color: var(--color-lin);
-  font-size: .8rem;
+  font-size: .8125rem;
   letter-spacing: .05em;
   transition: background var(--transition-base, .2s);
 }

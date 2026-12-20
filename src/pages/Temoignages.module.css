@@ -54,8 +54,8 @@
   line-height: 1;
   display: flex; align-items: center; justify-content: center;
 }
-.card:nth-child(2n) .badge { background: var(--color-rose); }
+.card:nth-child(2n) .badge { background: var(--color-rouge); }
 
-.name   { font-size: .8rem;  font-weight: 500; color: var(--color-terra); letter-spacing: .04em; }
-.detail { font-size: .7rem;  color: var(--color-rose); margin-top: .12rem; }
+.name   { font-size: .8125rem; font-weight: 500; color: var(--color-terra); letter-spacing: .04em; }
+.detail { font-size: .8125rem; color: var(--color-muted); margin-top: .12rem; }
 .text   { font-size: .82rem; line-height: 1.8; color: var(--color-muted); font-weight: 300; font-style: italic; margin: 0; }
