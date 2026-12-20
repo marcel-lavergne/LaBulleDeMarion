@@ -36,6 +36,8 @@ export default function Home({ navigate }) {
           </div>
           <img
             src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=900&q=80&fit=crop"
+            width={900}
+            height={600}
             alt="Mains tenant délicatement les pieds d'un bébé"
           />
         </div>
@@ -85,7 +87,7 @@ const sub = `${soin.duration} · ${soin.formules ? "dès " : ""}${soin.price}`;
               className={`${styles.featuredCard} lift`}
               onClick={() => navigate("soins", f.id)}
             >
-              <img className={styles.featuredImg} src={soin.image} alt={f.label} loading="lazy" />
+              <img className={styles.featuredImg} src={soin.image} width={soin.imageSize[0]} height={soin.imageSize[1]} alt={f.label} loading="lazy" />
               <div className={styles.featuredOverlay} />
               <div className={styles.featuredContent}>
                 <p className={styles.featuredName}>{f.label}</p>
@@ -99,7 +101,7 @@ const sub = `${soin.duration} · ${soin.formules ? "dès " : ""}${soin.price}`;
 
       {/* ── Bannière massage prénatal ── */}
       <div className={styles.prenatalBand}>
-        <img src={bandImg} alt="Massage prénatal, mains posées sur le ventre" />
+        <img src={bandImg} width={896} height={1344} alt="Massage prénatal, mains posées sur le ventre" />
         <div className={styles.prenatalOverlay}>
           <h2 className={styles.prenatalTitle}>Massage prénatal</h2>
           <Button variant="ghost" onClick={() => navigate("contact")}>Réserver ce soin</Button>

@@ -29,7 +29,7 @@ export default function Accompagnement({ navigate }) {
       </section>
 
       <div className={styles.imageBand}>
-        <img src={accompagnementImg} alt="Mains d'adulte tenant la petite main d'un bébé" loading="lazy" />
+        <img src={accompagnementImg} width={1024} height={1024} alt="Mains d'adulte tenant la petite main d'un bébé" loading="lazy" />
       </div>
 
       <section className={styles.valuesGrid}>

@@ -16,6 +16,8 @@ export default function Apropos({ navigate }) {
         <div className={styles.image}>
           <img
             src={aproposImg}
+            width={1200}
+            height={1600}
             alt="Marion tenant délicatement la tête d'un nouveau-né"
           />
         </div>
