@@ -88,7 +88,6 @@ const sub = `${soin.duration} · ${soin.formules ? "dès " : ""}${soin.price}`;
               onClick={() => navigate("soins", f.id)}
             >
               <img className={styles.featuredImg} src={soin.image} width={soin.imageSize[0]} height={soin.imageSize[1]} alt={f.label} loading="lazy" />
-              <div className={styles.featuredOverlay} />
               <div className={styles.featuredContent}>
                 <p className={styles.featuredName}>{f.label}</p>
                 <p className={styles.featuredSub}>{sub}</p>
@@ -105,7 +104,7 @@ const sub = `${soin.duration} · ${soin.formules ? "dès " : ""}${soin.price}`;
         <div className={styles.prenatalOverlay}>
           <h2 className={styles.prenatalTitle}>Massage prénatal</h2>
           <Button
-            variant="ghost"
+            variant="fill"
             onClick={() => navigate("contact", null, "Massage prénatal")}
             aria-label="Réserver ce soin : Massage prénatal"
           >

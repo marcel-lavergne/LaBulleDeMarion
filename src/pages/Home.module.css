@@ -118,7 +118,8 @@
 
 .featuredCard {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   border: none;
   cursor: pointer;
   min-height: 320px;
@@ -126,11 +127,23 @@
   overflow: hidden;
 }
 
-.featuredImg {
+/* Contour au clavier, dans la carte (overflow: hidden) : rouge et lin,
+   visible sur la photo comme sur le texte */
+.featuredCard:focus-visible { outline: none; }
+.featuredCard:focus-visible::after {
+  content: "";
   position: absolute;
   inset: 0;
+  border: 3px solid var(--color-rouge);
+  box-shadow: inset 0 0 0 3px var(--color-lin);
+}
+
+.featuredImg {
+  position: static;
+  flex: 1 1 0;
+  min-height: 200px;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
   transition: transform var(--transition-slow);
 }
@@ -139,21 +152,19 @@
   transform: scale(1.05);
 }
 
-.featuredOverlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(129, 58, 40, 0.78) 0%, rgba(129, 58, 40, 0.55) 45%, rgba(129, 58, 40, 0.05) 100%);
-}
-
+/* Texte sous la photo ; position: relative le garde devant la photo agrandie au survol */
 .featuredContent {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
   gap: 0.35rem;
-  padding: 2.2rem;
+  padding: 1rem 1.8rem 1.1rem;
+  background: var(--color-rouge);
   text-align: left;
 }
 
@@ -199,6 +210,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 8vw;
+  background: linear-gradient(to right, rgba(129, 58, 40, 0.6) 0, rgba(129, 58, 40, 0.6) 55%, rgba(129, 58, 40, 0) 85%);
 }
 
 .prenatalTitle {
@@ -221,5 +233,5 @@
     border-top: 8px solid #fff;
     border-bottom: 8px solid #fff;
   }
-  .prenatalOverlay  { flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: 3rem 5vw; }
+  .prenatalOverlay  { flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: 3rem 5vw; background: rgba(129, 58, 40, 0.6); }
 }
