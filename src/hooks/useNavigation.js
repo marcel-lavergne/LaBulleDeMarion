@@ -68,7 +68,8 @@ export function useNavigation(initialPage) {
      push = true  -> on ajoute une entrée d'historique (clic normal)
      push = false -> on NE ré-empile PAS (déclenché par le bouton retour)
      reservation  -> gardé dans l'entrée d'historique : Précédent et Suivant
-                     retrouvent le bon message, un clic dans le menu n'en a pas */
+                     retrouvent le bon message, un clic dans le menu depuis
+                     une autre page n'en a pas */
   const goTo = useCallback((targetPage, { anchor = null, push = true, reservation = "" } = {}) => {
     // Déjà sur la page -> on se contente de défiler vers l'ancre
     // (sauf si l'historique mène à une autre réservation)
