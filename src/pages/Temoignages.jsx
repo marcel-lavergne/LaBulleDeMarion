@@ -1,14 +1,7 @@
-import { useState, useEffect } from "react";
-import emailjs from "@emailjs/browser";
+import { useState, useEffect, useRef } from "react";
 import { TEMOIGNAGES } from "../data/temoignages.js";
 import Button from "../components/ui/Button.jsx";
-import {
-  CONTACT_EMAIL,
-  EMAILJS_SERVICE_ID,
-  EMAILJS_TEMPLATE_ID,
-  EMAILJS_PUBLIC_KEY,
-  EMAILJS_CONFIGURED,
-} from "../config/email.js";
+import { CONTACT_EMAIL } from "../config/email.js";
 import styles from "./Temoignages.module.css";
 import feuillage from "../assets/feuillage-square.jpg";
 
@@ -37,6 +30,7 @@ export default function Temoignages({ navigate }) {
   const [form, setForm]     = useState(INITIAL_FORM);
   const [status, setStatus] = useState(STATUS.IDLE);
   const [erreurPlafond, setErreurPlafond] = useState("");
+  const envoiEnCours = useRef(false); // verrou immédiat contre le double clic
 
   const set = (key) => (e) => setForm((prev) => ({ ...prev, [key]: e.target.value }));
   const sending = status === STATUS.SENDING;
@@ -52,6 +46,8 @@ export default function Temoignages({ navigate }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (envoiEnCours.current) return;
+    envoiEnCours.current = true;
     setStatus(STATUS.SENDING);
     setErreurPlafond("");
 
@@ -70,22 +66,6 @@ export default function Temoignages({ navigate }) {
       }
       if (!res.ok) throw new Error("post failed");
 
-      // Notification e-mail (optionnelle, sans blocage) pour t'avertir.
-      if (EMAILJS_CONFIGURED) {
-        emailjs.send(
-          EMAILJS_SERVICE_ID,
-          EMAILJS_TEMPLATE_ID,
-          {
-            to_email:   CONTACT_EMAIL,
-            from_name:  form.author || "Témoignage",
-            from_email: CONTACT_EMAIL,
-            reply_to:   CONTACT_EMAIL,
-            message:    `NOUVEAU TÉMOIGNAGE EN ATTENTE (à valider dans /admin)\n\nAuteur : ${form.author}\nSoin : ${form.detail || "—"}\n\n${form.text}`,
-          },
-          { publicKey: EMAILJS_PUBLIC_KEY }
-        ).catch(() => { /* peu importe si la notif échoue */ });
-      }
-
       setForm(INITIAL_FORM);
       setShow(false);
       setStatus(STATUS.SENT);
@@ -93,6 +73,8 @@ export default function Temoignages({ navigate }) {
     } catch (err) {
       console.error("Échec de l'envoi du témoignage :", err);
       setStatus(STATUS.ERROR);
+    } finally {
+      envoiEnCours.current = false;
     }
   };
 
@@ -180,7 +162,8 @@ export default function Temoignages({ navigate }) {
               <Button type="submit" variant="fill">
                 {sending ? "Envoi…" : "Envoyer mon témoignage"}
               </Button>
-              <Button type="button" variant="ghost" onClick={() => { setShow(false); setStatus(STATUS.IDLE); }}>
+              {/* Sans effet pendant l'envoi : un double clic sur « Envoyer » peut finir ici. */}
+              <Button type="button" variant="ghost" onClick={() => { if (envoiEnCours.current) return; setShow(false); setStatus(STATUS.IDLE); }}>
                 Annuler
               </Button>
             </div>
