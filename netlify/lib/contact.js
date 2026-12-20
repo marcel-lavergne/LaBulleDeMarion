@@ -9,6 +9,7 @@
    • 503 = compteur illisible : dans le doute, on n'envoie pas.
 
    Limite d'envois (une seule entrée « compteur » dans Netlify Blobs) :
+   • partagée avec la notification de netlify/functions/temoignages.js ;
    • durées glissantes, pas des jours ou des mois du calendrier ;
    • un essai compte dès que le formulaire est valide, même si l'envoi
      échoue ensuite ;
@@ -42,7 +43,7 @@ export const MOIS_MS = 31 * JOUR_MS;
 
 const DELAI_EMAILJS_MS = 8000;
 
-const CONTROLE = /[\p{Cc}\u2028\u2029]/u;
+export const CONTROLE = /[\p{Cc}\u2028\u2029]/u;
 const LIEN = /https?:\/\/|www\./i; // même règle que dans src/pages/Contact.jsx
 /* Une seule adresse : aucun des caractères qui servent à en écrire
    plusieurs, ou à ajouter un nom autour (reply_to). */
@@ -79,10 +80,12 @@ function verifier(f) {
   return { prenom, email, message };
 }
 
+export const ouvrirCompteur = () => getStore({ name: "contact-envois", consistency: "strong" });
+
 /* ── Limite d'envois ───────────────────────────────────────────
    Compte l'essai et renvoie true, ou renvoie false si un maximum est
    atteint. Lève une erreur si le compteur est illisible. */
-async function compterEssai(store, ip, maintenant) {
+export async function compterEssai(store, ip, maintenant) {
   const etat = (await store.get("compteur", { type: "json" })) ?? { ips: [], envois: [] };
   const lisible =
     Array.isArray(etat.ips) && etat.ips.every((e) => typeof e?.ip === "string" && Number.isFinite(e.date)) &&
@@ -107,7 +110,7 @@ async function compterEssai(store, ip, maintenant) {
 /* ── Envoi via EmailJS (API REST) ──────────────────────────────
    Destinataire et modèle sont fixés ici ; le sujet est dans le modèle.
    Renvoie le code HTTP d'EmailJS. */
-async function envoyer({ prenom, email, message }) {
+export async function envoyer({ prenom, email, message }) {
   const reponse = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -134,7 +137,7 @@ async function envoyer({ prenom, email, message }) {
 export async function traiterContact(
   req,
   context,
-  ouvrirStore = () => getStore({ name: "contact-envois", consistency: "strong" }),
+  ouvrirStore = ouvrirCompteur,
   maintenant = Date.now(),
 ) {
   if (req.method !== "POST") return json({ erreur: "Méthode non autorisée." }, 405);

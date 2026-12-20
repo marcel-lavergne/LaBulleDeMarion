@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    CONFIGURATION E-MAIL  (EmailJS)
-   Centralise tout ce qui concerne l'envoi des mails du formulaire.
+   Centralise tout ce qui concerne l'envoi des mails du site.
 ═══════════════════════════════════════════════════════════════ */
 
 
@@ -39,12 +39,3 @@ export const EMAILJS_PUBLIC_KEY  = "D130WqroRLBnYd3mB";
    Un seul modèle générique : destinataire, sujet et contenu sont fournis
    par le serveur. À créer dans EmailJS (voir le guide), puis coller son ID ici. */
 export const EMAILJS_TEMPLATE_CARTE = "template_o89q2jl";
-
-
-/* Vrai uniquement quand les 3 clés ont été renseignées.
-   Tant que c'est faux, la page Témoignages n'envoie pas de notification
-   (utile pendant le développement). */
-export const EMAILJS_CONFIGURED =
-  EMAILJS_SERVICE_ID  !== "TON_SERVICE_ID"  &&
-  EMAILJS_TEMPLATE_ID !== "TON_TEMPLATE_ID" &&
-  EMAILJS_PUBLIC_KEY  !== "TA_CLE_PUBLIQUE";

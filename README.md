@@ -56,9 +56,14 @@ La page Contact envoie le formulaire à la fonction **`netlify/functions/contact
 le vérifie puis envoie l'e-mail via **EmailJS**. Le destinataire et les identifiants sont
 dans **`src/config/email.js`**.
 
-Le nombre d'envois est limité : 5 par heure et par adresse IP, 20 par jour et 100 par mois
-pour tout le site (constantes dans `netlify/lib/contact.js`). `npm start` ne lance pas les
-fonctions : en local, le formulaire affiche une erreur d'envoi.
+La fonction `netlify/functions/temoignages.js` utilise le même envoi pour prévenir qu'un
+nouveau témoignage attend d'être validé.
+
+Le nombre d'envois, contact et témoignages ensemble, est limité : 5 par heure et par
+adresse IP, 20 par jour et 100 par mois pour tout le site (constantes dans
+`netlify/lib/contact.js`). Au-delà, un témoignage est enregistré sans notification.
+
+`npm start` ne lance pas les fonctions : en local, le formulaire affiche une erreur d'envoi.
 
 ### Changer le destinataire des messages
 
@@ -92,7 +97,8 @@ export const EMAILJS_PUBLIC_KEY  = "xxxxxxxxxxxxxxx";
 6. **Account → Security** → autorise l'API hors navigateur, puis enregistre la **Private Key**
    dans la variable Netlify `EMAILJS_PRIVATE_KEY` (jamais dans le code)
 
-Tant que cette configuration est incomplète, le formulaire affiche une erreur d'envoi.
+Tant que cette configuration est incomplète, le formulaire affiche une erreur d'envoi
+et les témoignages sont enregistrés sans notification.
 
 > Le quota gratuit d'EmailJS est de 200 e-mails/mois, largement suffisant pour démarrer.
 

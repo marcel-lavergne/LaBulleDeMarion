@@ -1,14 +1,7 @@
 import { useState, useEffect } from "react";
-import emailjs from "@emailjs/browser";
 import { TEMOIGNAGES } from "../data/temoignages.js";
 import Button from "../components/ui/Button.jsx";
-import {
-  CONTACT_EMAIL,
-  EMAILJS_SERVICE_ID,
-  EMAILJS_TEMPLATE_ID,
-  EMAILJS_PUBLIC_KEY,
-  EMAILJS_CONFIGURED,
-} from "../config/email.js";
+import { CONTACT_EMAIL } from "../config/email.js";
 import styles from "./Temoignages.module.css";
 import feuillage from "../assets/feuillage-square.jpg";
 
@@ -69,22 +62,6 @@ export default function Temoignages({ navigate }) {
         return;
       }
       if (!res.ok) throw new Error("post failed");
-
-      // Notification e-mail (optionnelle, sans blocage) pour t'avertir.
-      if (EMAILJS_CONFIGURED) {
-        emailjs.send(
-          EMAILJS_SERVICE_ID,
-          EMAILJS_TEMPLATE_ID,
-          {
-            to_email:   CONTACT_EMAIL,
-            from_name:  form.author || "Témoignage",
-            from_email: CONTACT_EMAIL,
-            reply_to:   CONTACT_EMAIL,
-            message:    `NOUVEAU TÉMOIGNAGE EN ATTENTE (à valider dans /admin)\n\nAuteur : ${form.author}\nSoin : ${form.detail || "—"}\n\n${form.text}`,
-          },
-          { publicKey: EMAILJS_PUBLIC_KEY }
-        ).catch(() => { /* peu importe si la notif échoue */ });
-      }
 
       setForm(INITIAL_FORM);
       setShow(false);
