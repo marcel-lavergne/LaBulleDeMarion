@@ -14,13 +14,19 @@
 
 import { toutesLesCartes, lireCarte, ecrireCarte, json } from "../lib/cartes.js";
 import { verifierAdmin } from "../lib/admin.js";
-import { renvoyerCarte } from "../lib/mails.js";
+import { renvoyerCarte, mailsPartis } from "../lib/mails.js";
+
+/* La carte telle que l'admin l'affiche : mails.envoyes est calculé à la
+   lecture, jamais enregistré dans la carte. */
+async function pourAdmin(carte) {
+  return { ...carte, mails: { ...carte.mails, envoyes: await mailsPartis(carte) } };
+}
 
 export default async (req, context) => {
   const refus = await verifierAdmin(req, context);
   if (refus) return refus;
 
-  if (req.method === "GET") return json(await toutesLesCartes());
+  if (req.method === "GET") return json(await Promise.all((await toutesLesCartes()).map(pourAdmin)));
 
   let body = null;
   try { body = await req.json(); } catch { /* ignore */ }
@@ -82,6 +88,7 @@ export default async (req, context) => {
   }
 
   carte.modifieLe = maintenant;
+  const reponse = await pourAdmin(carte); // avant l'écriture : une lecture ratée n'annonce pas d'échec à tort
   await ecrireCarte(carte);
-  return json(carte);
+  return json(reponse);
 };

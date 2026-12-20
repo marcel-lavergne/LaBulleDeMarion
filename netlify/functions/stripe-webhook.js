@@ -5,13 +5,15 @@
      1. crée la carte (numéro, date de validité, jeton du PDF)
      2. l'enregistre dans la base (Netlify Blobs)
      3. envoie les mails (carte + copie pour Marion)
+   Si une étape échoue, Stripe renvoie le même message plus tard :
+   on reprend alors là où on s'était arrêté.
    Variables Netlify : STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
                        EMAILJS_PRIVATE_KEY
 ═══════════════════════════════════════════════════════════════ */
 
 import Stripe from "stripe";
 import {
-  store, lireCarte, ecrireCarte,
+  store, lireCarte, ecrireSiNouveau,
   genererNumero, genererJeton, dateFinValidite, json,
 } from "../lib/cartes.js";
 import { envoyerMailsCarte } from "../lib/mails.js";
@@ -42,18 +44,15 @@ export default async (req) => {
   if (!payeMaintenant && !payePlusTard) return json({ recu: true });
 
   try {
-    const carte = await carteDuPaiement(session);
+    /* event.created : l'heure du paiement, la même à chaque essai de Stripe */
+    const carte = await carteDuPaiement(session, new Date(event.created * 1000));
 
-    /* ── 3. Les mails (une seule fois par carte) ── */
-    if (!carte.mails?.envoyes) {
-      await envoyerMailsCarte(carte);
-      carte.mails = { envoyes: true, date: new Date().toISOString() };
-      await ecrireCarte(carte);
-    }
+    /* ── 3. Les mails (seulement ceux qui ne sont pas encore partis) ── */
+    await envoyerMailsCarte(carte);
     return json({ recu: true, numero: carte.numero });
   } catch (err) {
     /* Réponse 500 → Stripe réessaiera automatiquement plus tard.
-       La carte déjà créée sera retrouvée, rien n'est dupliqué. */
+       La carte déjà créée et les mails déjà notés seront retrouvés. */
     console.error("Webhook — traitement impossible :", err.message);
     return json({ erreur: "Traitement impossible, réessayer." }, 500);
   }
@@ -61,40 +60,37 @@ export default async (req) => {
 
 /* ── 2. Retrouve la carte de ce paiement, ou la crée ──────────────
    Stripe peut envoyer le même événement plusieurs fois : la clé
-   « session/<id> » garantit une seule carte par paiement. */
-async function carteDuPaiement(session) {
-  const s = store();
+   « session/<id> » réserve un seul numéro par paiement, et la carte
+   n'est écrite que si ce numéro est encore libre. */
+async function carteDuPaiement(session, payeLe) {
   const cleSession = `session/${session.id}`;
-
-  const dejaLa = await s.get(cleSession, { type: "json" });
-  if (dejaLa) {
-    const carte = await lireCarte(dejaLa.numero);
-    if (carte) return carte;
+  let reservation = await store().get(cleSession, { type: "json" });
+  if (!reservation) {
+    /* Numéro unique (on retire au sort tant qu'il est déjà pris) */
+    let numero = genererNumero();
+    while (await lireCarte(numero)) numero = genererNumero();
+    /* Si un autre envoi de Stripe a réservé entre-temps, on prend SON numéro */
+    reservation = await ecrireSiNouveau(cleSession, { numero }, (r) => Boolean(r.numero));
   }
 
-  /* Numéro unique (on retire au sort tant qu'il est déjà pris) */
-  let numero = genererNumero();
-  while (await lireCarte(numero)) numero = genererNumero();
+  /* Une carte n'est reprise que si elle vient bien de ce paiement */
+  const { numero } = reservation;
+  const duPaiement = (c) => c.stripe?.sessionId === session.id;
+  const carte = await lireCarte(numero);
+  if (!carte) return ecrireSiNouveau(`carte/${numero}`, nouvelleCarte(session, numero, payeLe), duPaiement);
+  if (!duPaiement(carte)) throw new Error(`La carte ${numero} vient d'un autre paiement.`);
+  return carte;
+}
 
-  /* Réserve le paiement : si un autre envoi de Stripe est passé
-     entre-temps, on reprend SA carte au lieu d'en créer une 2e. */
-  const { modified } = await s.setJSON(cleSession, { numero }, { onlyIfNew: true });
-  if (!modified) {
-    const autre = await s.get(cleSession, { type: "json" });
-    const carte = autre && (await lireCarte(autre.numero));
-    if (carte) return carte;
-    throw new Error("Carte en cours de création par un autre envoi.");
-  }
-
+function nouvelleCarte(session, numero, payeLe) {
   const m = session.metadata;
-  const maintenant = new Date();
   const montant = Math.round(session.amount_total / 100);
 
-  const carte = {
+  return {
     numero,
     jeton: genererJeton(),
-    createdAt: maintenant.toISOString(),
-    expireLe: dateFinValidite(maintenant).toISOString(),
+    createdAt: payeLe.toISOString(),
+    expireLe: dateFinValidite(payeLe).toISOString(),
     type: m.type,                       // "soin" | "montant"
     offre: m.offre || null,
     offreNom: m.offreNom,
@@ -114,9 +110,5 @@ async function carteDuPaiement(session) {
       paymentIntent: session.payment_intent || null,
       test: !session.livemode,           // true = paiement de test
     },
-    mails: { envoyes: false },
   };
-
-  await ecrireCarte(carte);
-  return carte;
 }
