@@ -6,7 +6,7 @@ import aproposImg from "../assets/apropos.jpg";
 const PILIERS = [
   { icon: <IconFeet  size={40} color="#faf3e9" />, title: "L'humain",     mots: ["Écoute","Présence","Bienveillance"], bg: "var(--color-terra)" },
   { icon: <IconDrops size={40} color="#faf3e9" />, title: "L'émotion",    mots: ["Douceur","Apaisement","Lien"],      bg: "var(--color-rouge)" },
-  { icon: <IconFlower size={40} color="#faf3e9" />, title: "L'engagement", mots: ["Confiance","Sécurité","Accompagnement"], bg: "#8c573f", motColor: "var(--color-lin)" },
+  { icon: <IconFlower size={40} color="#faf3e9" />, title: "L'engagement", mots: ["Confiance","Sécurité","Accompagnement"], bg: "#8c573f" },
 ];
 
 export default function Apropos({ navigate }) {
@@ -48,7 +48,7 @@ export default function Apropos({ navigate }) {
             <div key={p.title} className={styles.pillarCard} style={{ background: p.bg }}>
               {p.icon}
               <p className={styles.pillarTitle}>{p.title}</p>
-              {p.mots.map(m => <p key={m} className={styles.pillarMot} style={{ color: p.motColor }}>{m}</p>)}
+              {p.mots.map(m => <p key={m} className={styles.pillarMot}>{m}</p>)}
             </div>
           ))}
         </div>

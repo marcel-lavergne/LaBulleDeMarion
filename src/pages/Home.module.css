@@ -142,7 +142,7 @@
 .featuredOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(129, 58, 40, 0.78) 0%, rgba(129, 58, 40, 0.25) 45%, rgba(129, 58, 40, 0.05) 100%);
+  background: linear-gradient(to top, rgba(129, 58, 40, 0.78) 0%, rgba(129, 58, 40, 0.55) 45%, rgba(129, 58, 40, 0.05) 100%);
 }
 
 .featuredContent {
@@ -165,15 +165,15 @@
 }
 
 .featuredSub {
-  font-size: 0.70rem;
-  color: rgba(250, 243, 233, 0.8);
+  font-size: 0.8125rem;
+  color: var(--color-lin);
   letter-spacing: 0.08em;
   font-weight: 300;
 }
 
 .featuredCta {
-  font-size: 0.68rem;
-  color: rgba(250, 243, 233, 0.9);
+  font-size: 0.8125rem;
+  color: var(--color-lin);
   letter-spacing: 0.1em;
   margin-top: 0.6rem;
 }

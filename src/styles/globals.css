@@ -154,9 +154,9 @@ img {
 
 .label-section {
   font-size: var(--text-xs);
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-rose);
+  color: var(--color-muted);
   font-weight: 500;
 }
 

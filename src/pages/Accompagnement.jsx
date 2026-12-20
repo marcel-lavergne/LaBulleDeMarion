@@ -7,11 +7,11 @@ export default function Accompagnement({ navigate }) {
   return (
     <div>
       <div className={styles.header}>
-        <p className="reveal reveal--1 label-section" style={{ marginBottom: ".8rem" }}>À votre domicile</p>
+        <p className="reveal reveal--1 label-section" style={{ marginBottom: ".8rem", color: "var(--color-lin)" }}>À votre domicile</p>
         <h1 className="reveal reveal--2 title-display" style={{ fontSize: "clamp(2.2rem,4vw,3.8rem)", color: "var(--color-lin)" }}>
           L'accompagnement
         </h1>
-        <p className="reveal reveal--3 body-light" style={{ marginTop: "1rem", color: "rgba(250,243,233,.65)", maxWidth: 520 }}>
+        <p className="reveal reveal--3 body-light" style={{ marginTop: "1rem", color: "rgba(250,243,233,.8)", maxWidth: 520 }}>
           Un soin sur-mesure, dans votre environnement familier.
         </p>
       </div>
