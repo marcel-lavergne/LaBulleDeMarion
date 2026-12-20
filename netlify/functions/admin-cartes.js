@@ -9,7 +9,11 @@
        "deduire"   → carte « montant » : { montant } retiré du solde
        "annuler"   → annule la dernière utilisation (erreur de clic)
        "prolonger" → { date: "AAAA-MM-JJ" } nouvelle date de fin
+       "rembourser" → note la date dans « remboursee » ; ne rembourse
+                      rien dans Stripe et ne change rien d'autre
+       "annuler-remboursement" → retire « remboursee »
    • POST → { numero, action: "renvoyer" } : renvoie la carte par mail
+   Sur une carte remboursée, seul "annuler-remboursement" est accepté.
 ═══════════════════════════════════════════════════════════════ */
 
 import { toutesLesCartes, lireCarte, ecrireCarte, json } from "../lib/cartes.js";
@@ -32,6 +36,10 @@ export default async (req, context) => {
   try { body = await req.json(); } catch { /* ignore */ }
   const carte = body?.numero ? await lireCarte(body.numero) : null;
   if (!carte) return json({ erreur: "Carte introuvable." }, 404);
+
+  /* ── Carte remboursée : tout est refusé, sauf revenir en arrière ── */
+  const retourArriere = req.method === "PUT" && body.action === "annuler-remboursement";
+  if (carte.remboursee && !retourArriere) return json({ erreur: "Carte remboursée : action impossible." }, 409);
 
   /* ── Renvoyer la carte par mail ── */
   if (req.method === "POST" && body.action === "renvoyer") {
@@ -83,11 +91,19 @@ export default async (req, context) => {
       carte.expireLe = date.toISOString();
       break;
     }
+    case "rembourser":
+      carte.remboursee = maintenant;
+      break;
+    case "annuler-remboursement":
+      if (!carte.remboursee) return json({ erreur: "Cette carte n'est pas marquée remboursée." }, 400);
+      delete carte.remboursee;
+      break;
     default:
       return json({ erreur: "Action inconnue." }, 400);
   }
 
-  carte.modifieLe = maintenant;
+  /* Marquer remboursée puis annuler doit rendre la carte exactement comme avant */
+  if (body.action !== "rembourser" && !retourArriere) carte.modifieLe = maintenant;
   const reponse = await pourAdmin(carte); // avant l'écriture : une lecture ratée n'annonce pas d'échec à tort
   await ecrireCarte(carte);
   return json(reponse);

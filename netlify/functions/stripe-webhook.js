@@ -47,6 +47,9 @@ export default async (req) => {
     /* event.created : l'heure du paiement, la même à chaque essai de Stripe */
     const carte = await carteDuPaiement(session, new Date(event.created * 1000));
 
+    /* Carte remboursée entre-temps : plus aucun mail */
+    if (carte.remboursee) return json({ recu: true, numero: carte.numero });
+
     /* ── 3. Les mails (seulement ceux qui ne sont pas encore partis) ── */
     await envoyerMailsCarte(carte);
     return json({ recu: true, numero: carte.numero });
